@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shark Tank: faster job acceptance for partners · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero is-video">
+      <div class="hero-stick">
+        <video class="hero-media" src="../materials/projects/shark/shark-hero.mp4?v=81" poster="../materials/projects/shark/shark-hero-poster.jpg?v=81" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the partner job board prototype"></video>
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">Shark Tank: faster job acceptance for partners</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">Our pitch began as a new capacity toggle for partners. Research showed Xometry had tried that and dropped it, so I turned it into a fix for a score that already existed, and product agreed to bring capacity back.</p>
+        <p>Xometry offers manufacturing jobs to a network of partner shops. When no partner takes a job on the first push, it is a “no-take” and goes out again, usually at the same price. About one in nine first-push jobs went that way, which slows delivery for buyers.</p>
+        <p>Our hypothesis: the system doesn’t know what a partner likes to make, what price they find fair, or whether their shop has room. This was the summer intern “Shark Tank” pitch.</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>Wrote the brief, validated our assumptions, built the prototype, presented the pitch</dd>
+        <dt>For</dt>
+        <dd>Xometry. Seven interns, with advisors in partner operations, product and data science</dd>
+        <dt>Timeline</dt>
+        <dd>June to August 2026</dd>
+        <dt>Methods</dt>
+        <dd>Causal-chain brief, secondary research on past partner studies, stakeholder interviews, data review</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">The causal chain behind no-takes, today and proposed</span></figcaption>
+          <img width="2800" height="1740" src="../materials/projects/shark/visuals/shark-chart-chain.png" alt="The causal chain behind no-takes, today and proposed" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">The pivot: from a new partner toggle to improving the Suitability score</span></figcaption>
+          <img width="2800" height="1700" src="../materials/projects/shark/visuals/shark-chart-pivot.png" alt="The pivot: from a new partner toggle to improving the Suitability score" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Research questions</h2>
+          <ol>
+            <li>Why do partners pass on jobs?</li>
+            <li>What does the system already know about a partner’s fit, price and capacity?</li>
+            <li>Why did past attempts to collect partner capacity fail?</li>
+            <li>What change could cut no-takes without limiting the offers partners see, or working against Xometry’s default sort?</li>
+          </ol>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">A manufacturing partner at work in a Xometry partner shop</span></figcaption>
+          <img width="780" height="470" src="../materials/projects/shark/media/partner.jpg" alt="A manufacturing partner at work in a Xometry partner shop" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Methods and participants</h2>
+          <p>Start from what partners had already said. With a summer timeline, I reviewed past partner research before asking for new interviews.</p>
+          <p>Test each assumption with the people who would build it. I met partner operations, product and data science, because a pitch that ignores their constraints doesn’t ship. I also reviewed the data on no-take rates and time to acceptance.</p>
+          <p>Trade-off: I ran no new partner interviews. Partner evidence came from earlier studies by other researchers, and the rest from staff and data. That kept the project inside the summer, but it means partner needs are second-hand.</p>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 4</span><span class="fig-title">The four steps of the proposal, in order</span></figcaption>
+          <img width="2800" height="1560" src="../materials/projects/shark/visuals/shark-chart-steps.png" alt="The four steps of the proposal, in order" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Insights</h2>
+          <ol class="case-insights">
+            <li>
+              <h3>Partners pass for reasons the system can’t see.</h3>
+              <p>Earlier research found that tight lead times and lack of capacity drive rejections. Partners asked for saved filters and process-specific complexity ratings, and wanted only relevant jobs on their board.</p>
+            </li>
+            <li>
+              <h3>The right score already exists, but rarely runs.</h3>
+              <p>The match percentage partners see comes from an older recommender. A newer internal Suitability score models price, skill and capacity, but runs on only some jobs. Data science advised investing in Suitability rather than the old model.</p>
+            </li>
+            <li>
+              <h3>Capacity failed because the data went nowhere.</h3>
+              <p>Xometry once had a capacity check-in on the job board and removed it, because nobody used the answers. Partners were willing to share; the system ignored what they said.</p>
+            </li>
+            <li>
+              <h3>A new toggle would fight the company’s direction.</h3>
+              <p>Xometry is moving to a default sort it controls. A partner-set filter would conflict with that and could hide offers.</p>
+              <p><span class="hand">So what:</span> improve the existing score instead of adding a new control.</p>
+            </li>
+          </ol>
+    </section>
+    <section class="apa-section">
+      <h2>The proposal</h2>
+          <ol>
+            <li>Ask partners about capacity and work-type preferences in a check-in on the partner dashboard, not on the job board.</li>
+            <li>Feed those answers into the Suitability score, alongside price sensitivity.</li>
+            <li>Name an owner who makes sure the data is used.</li>
+            <li>Pilot with a small group of partners, then expand.</li>
+          </ol>
+          <p>The order matters. The last attempt failed because data arrived before anything could use it.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Impact</h2>
+          <ul>
+            <li><span class="hand">Confirmed:</span> I built the prototype and presented the proposal on August 11.</li>
+            <li><span class="hand">Confirmed:</span> In a working session, the product owner agreed to bring the capacity check-in back, on the condition that the algorithm uses the data. We also aligned on extending the recommender with capacity, work-type preferences and price sensitivity.</li>
+            <li><span class="hand">Observed:</span> The project fed an ongoing conversation about the partner journey and onboarding churn.</li>
+            <li><span class="hand">Not yet known:</span> Whether the proposal was built, and what it did to the no-take rate. Metrics to watch: the first-push no-take rate and median time to acceptance.</li>
+          </ul>
+    </section>
+    <section class="apa-section">
+      <h2>Reflection</h2>
+          <p>I would book partner operations, product and data science in the first week, since their constraints shaped the proposal most.</p>
+          <p>What I learned: before proposing a feature, ask whether it existed before and why it was removed.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Team: seven Xometry summer interns. Xometry material used with permission. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">
+          <a href="bci.html" aria-label="BCI trust study: case study"><video src="../materials/projects/bci/bci-hero.mp4?v=65" poster="../materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">
+          <a href="mila.html" aria-label="MILA: case study"><img width="1024" height="1536" class="mila-image" src="../materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">
+          <a href="thesis.html" aria-label="AI labels and trust: case study"><img width="2560" height="1440" src="../materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">
+          <a href="thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="../materials/projects/thomas/thomas-hero.mp4?v=65" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">
+          <a href="uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img width="2560" height="1440" src="../materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>

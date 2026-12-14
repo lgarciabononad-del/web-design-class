@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Laura Garcia Bononad</title>
+  <!-- FONTS (free look-alikes of Figma's brand fonts, from Google Fonts):
+       - Schibsted Grotesk: all the text (like Figma Sans)
+       - Reenie Beanie: handwritten notes (like Figma Hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "?v=31" = version tag: makes the browser load the newest file instead of an old saved copy.
+       When you change style.css or a .js file, raise the number on every link to it. -->
+  <link rel="stylesheet" href="style.css?v=84">
+</head>
+<!-- class="about-page": this page gets its own vibrant background (see style.css) -->
+<body class="about-page">
+
+  <!-- TOP BAR: same as index.html, except "Work" points to
+       "index.html#work" (go to the home page, then scroll to Work). -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+
+      <!-- "LAURA": centered in the bar. It loads the home page fresh, which
+           takes you back to the top and restarts the story from the beginning. -->
+      <a class="nav-home" href="index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" data-section="work">Work</a></li>
+        <!-- "#about" = the top of this page -->
+        <li><a href="#about" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ABOUT (inspired by Leta Sobierajski's profile page):
+         photo on the left, bio on the right, no big title.
+         data-nav-section="about" highlights "About" while you're here. -->
+    <section class="about" id="about" data-nav-section="about">
+      <!-- The title is still here for screen readers and Google,
+           just hidden from view (sr-only), like Leta's page. -->
+      <h1 class="sr-only">About Laura Garcia Bononad</h1>
+
+      <!-- PINNED PHOTO: a printed photo hanging from a push pin.
+           .pin-board = the spot on the wall (holds the pin, the photo and the note)
+           .pin-card  = the photo (with a doodled shadow); it tilts and
+                        swings from the pin (see style.css)
+           .portrait-frame = the photo, plus a canvas on top where YOU scratch
+                        the next photo in (about.js). -->
+      <div class="pin-board">
+        <div class="pin-card" id="pin-card">
+          <!-- DOODLE SHADOW: a pen-drawn, hatched shadow behind the photo
+               (about.js draws it at the photo's exact size) -->
+          <svg class="doodle-shadow" id="doodle-shadow" aria-hidden="true"></svg>
+          <div class="portrait-frame" id="portrait-frame">
+            <img class="portrait" id="portrait" src="materials/about-images/about-1.jpg"
+                 alt="Laura with a lollipop in front of the Greenpoint subway station sign"
+                 width="1200" height="1500">
+            <canvas class="scratch-canvas" id="scratch-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- THE PUSH PIN: a black pen doodle (like the other doodles),
+             seen from the side: round top, body, wide base, needle.
+             The white fill keeps the lines readable over the photo. -->
+        <svg class="push-pin" viewBox="0 0 40 52" aria-hidden="true">
+          <path d="M20 31 Q20.6 40 20.2 50"/>
+          <path class="pin-part" d="M7 28 C6.5 23.5, 33 23, 33 27.5 C33.5 31.5, 7.5 32.5, 7 28 Z"/>
+          <path class="pin-part" d="M14 11 L15.5 24.5 M26.5 11 L24.8 24.5"/>
+          <path class="pin-part" d="M9.5 8 C9 2.5, 31 2, 31 7.5 C31.5 12.5, 10 13, 9.5 8 Z"/>
+          <path d="M14 6.5 Q16 4.8 19 4.6"/>
+        </svg>
+
+        <!-- DOODLE NOTE (like "click here" on the home page): a handwritten
+             note with a pen arrow pointing at the photo. about.js draws the
+             arrow and fades the note out after your first scratch. -->
+        <span class="about-hint" id="about-hint" aria-hidden="true">
+          <svg class="about-hint-arrow" id="about-hint-arrow"></svg>
+          <span id="about-hint-text">scratch me!</span>
+        </span>
+      </div>
+
+      <!-- BIO: your text, polished, in first person ("I"), in three paragraphs like Leta's.
+           Each doodled word is a button: click it to choose which photo is
+           hiding under the current one, then scratch the photo to reveal it.
+           data-photo = which photo it shows; data-alt = the photo description
+           for screen readers; data-doodle = the pen doodle drawn on the word
+           (same doodles as the home page: circle, wave, double, zigzag, loops). -->
+      <div class="about-text">
+        <!-- one paragraph (no breaks between the parts of the bio) -->
+        <p>I’m a Psychology and Design and Technology
+          <button class="photo-word" type="button" data-doodle="circle"
+                  data-photo="materials/about-images/about-1.jpg"
+                  data-alt="Laura with a lollipop in front of the Greenpoint subway station sign">student</button>
+          at Fordham University on a full-ride scholarship, and a UX research intern at <a href="https://www.xometry.com" target="_blank" rel="noopener">Xometry</a>, an AI-powered manufacturing marketplace. I founded
+          <button class="photo-word" type="button" data-doodle="loops"
+                  data-photo="materials/about-images/about-5.jpg"
+                  data-alt="Laura with fellow researchers at an event, wearing name badges">World Studios</button>,
+          a student-run UX studio, where we’re partnering with Listen Labs to publish a paper on AI trust and building a college-counseling chatbot for 300+ Bronx charter school students. I got to go to
+          <button class="photo-word" type="button" data-doodle="double"
+                  data-photo="materials/about-images/about-3.jpg"
+                  data-alt="Laura with two friends at Yale's Tsai Center for Innovative Thinking">Yale</button>
+          and
+          <button class="photo-word" type="button" data-doodle="zigzag"
+                  data-photo="materials/about-images/about-4.jpg"
+                  data-alt="Laura trying on a VR headset at Learner's Research Week">Learner’s Research Week</button>. My curiosity led me into political consulting in London and marketing in New York and Boston, which solidified my interest in product user experience research. Following the thread of people’s perceptions of technology, both in the honors thesis program and as a creative practice grant recipient, I focused on AI trust in the context of health-tracking apps and a speculative future with brain-computer interfaces. Outside of work, I play with
+          <button class="photo-word" type="button" data-doodle="wave"
+                  data-photo="materials/about-images/about-2.jpg"
+                  data-alt="Illustrated portrait of Laura with glasses on a coral background">Adobe Illustrator</button>,
+          sign up for every workout class, and I’m a certified espresso drinker.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR (like Leta Sobierajski's bottom bar): always visible at
+       the bottom of the screen. -->
+  <footer class="contact-bar" id="contact">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <!-- nav.js = the top bar; about.js = the photo-scratching words -->
+  <script src="nav.js?v=81" defer></script>
+  <script src="about.js?v=81" defer></script>
+</body>
+</html>

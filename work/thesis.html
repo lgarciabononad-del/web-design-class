@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- CHECK (for Laura): written from the thesis proposal and the charts. Check advisor roles, the 140/90 numbers, and the third research question. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI labels and trust · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero">
+      <div class="hero-stick">
+        <img width="2560" height="1440" class="hero-media" src="../materials/projects/thesis/thesis-hero.jpg?v=81" alt="Recovery screens from a health-tracking app, as used in the study">
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">AI labels and trust</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">Health apps increasingly mark their insights as “AI-generated.” My thesis tests whether that label lowers trust, and whether adding “supervised by a clinician” wins it back.</p>
+        <p>Health-tracking apps now use AI to explain sleep, recovery and stress data. Some label that content as AI-generated; some don’t. We know little about what those labels do to how much people trust the information.</p>
+        <p>My psychology thesis is an online experiment that shows people the same health screens with different labels and measures their trust. The study is in progress, so this page shows the design and my predictions, not results.</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>Researcher</dd>
+        <dt>For</dt>
+        <dd>Academic. Psychology thesis, Fordham University</dd>
+        <dt>Advisors</dt>
+        <dd>Dr. Karen Siedlecki and Dr. Elissa Aminoff</dd>
+        <dt>Methods</dt>
+        <dd>Within-subjects online experiment, validated trust scales, preregistered mixed-effects analysis</dd>
+        <dt>Participants</dt>
+        <dd>140 US adults planned, on Prolific</dd>
+        <dt>Status</dt>
+        <dd>In progress</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">My predictions for trust in each label</span></figcaption>
+          <img width="2800" height="1780" src="../materials/projects/thesis/visuals/thesis-chart-hypotheses.png" alt="My predictions for trust in each label" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">The Latin square: each label lands on each screen equally often</span></figcaption>
+          <img width="2800" height="1560" src="../materials/projects/thesis/visuals/thesis-chart-design.png" alt="The Latin square: each label lands on each screen equally often" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Research questions</h2>
+          <ol>
+            <li>Does an “AI-generated” label lower trust in health information on an app screen?</li>
+            <li>Does adding “Supervised by a clinician” close that gap?</li>
+            <li>Do people’s attitudes toward AI and technology change how they respond to the labels?</li>
+          </ol>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">The study procedure: consent, pre-survey, three screens, post-survey, debrief</span></figcaption>
+          <img width="2800" height="1660" src="../materials/projects/thesis/visuals/thesis-chart-procedure.png" alt="The study procedure: consent, pre-survey, three screens, post-survey, debrief" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 4</span><span class="fig-title">Recovery screens with the three labels</span></figcaption>
+          <img width="2800" height="2100" src="../materials/projects/thesis/visuals/thesis-screens-recovery.jpg" alt="Recovery screens with the three labels" loading="lazy">
+          <p class="fig-note"><em>Note.</em> Study stimuli: the same screen with each label.</p>
+        </figure>
+    <section class="apa-section">
+      <h2>Hypotheses</h2>
+          <p>H1: the AI label lowers trust compared with no label.</p>
+          <p>H2: “supervised by a clinician” doesn’t fully close the gap. Both predictions build on Reis et al. (2024) and Sun et al. (2026).</p>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 5</span><span class="fig-title">Stress screens with the three labels</span></figcaption>
+          <img width="2800" height="2100" src="../materials/projects/thesis/visuals/thesis-screens-stress.jpg" alt="Stress screens with the three labels" loading="lazy">
+          <p class="fig-note"><em>Note.</em> Study stimuli: the same screen with each label.</p>
+        </figure>
+    <section class="apa-section">
+      <h2>Methods and participants</h2>
+          <p>A within-subjects design: everyone sees all three labels (no label, “AI-generated”, and “AI-generated · Supervised by a clinician”), each on a different screen: sleep, recovery or stress. Each person is their own comparison, which needs fewer participants than comparing separate groups.</p>
+          <p>A Latin square makes sure each label appears on each screen equally often across three versions of the survey, so a label’s effect isn’t confused with a screen’s. Screen order is random.</p>
+          <p>Trust is measured with established scales: trust of online health information (Johnson et al., 2015, adapted from Sun et al., 2026) and willingness to rely on the information (Reis et al., 2024). Before and after, participants answer measures of propensity to trust technology, attitudes toward AI, and AI literacy (MAILS, “Understand AI”).</p>
+          <p>US adults recruited on Prolific, with a 90% or higher approval rate, answering a Qualtrics survey on a laptop or desktop. The study takes about 15 minutes and pays $10. I plan for 140 participants; a power analysis shows 90 are needed for 80% power. Anyone who fails an attention check or finishes too fast is removed.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Analysis plan</h2>
+          <p>A preregistered linear mixed-effects model in R, with label as the main predictor and participants and screens as random effects. Holm–Bonferroni corrections control for multiple comparisons.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Why it matters</h2>
+          <p>If the AI label lowers trust and clinician supervision doesn’t restore it, product teams face a real trade-off between transparency and trust. The results can guide how health apps disclose AI, beyond simply adding a label.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Psychology thesis, Fordham University. Advisors: Dr. Karen Siedlecki and Dr. Elissa Aminoff. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">
+          <a href="thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="../materials/projects/thomas/thomas-hero.mp4?v=65" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">
+          <a href="uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img width="2560" height="1440" src="../materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">
+          <a href="shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="../materials/projects/shark/shark-hero.mp4?v=65" poster="../materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">
+          <a href="bci.html" aria-label="BCI trust study: case study"><video src="../materials/projects/bci/bci-hero.mp4?v=65" poster="../materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">
+          <a href="mila.html" aria-label="MILA: case study"><img width="1024" height="1536" class="mila-image" src="../materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>

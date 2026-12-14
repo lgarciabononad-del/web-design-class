@@ -1,522 +1,1619 @@
+/* =========================================
+   COLORS + FONTS
+   Change a value here and it updates everywhere.
+   The phrase colors themselves live in script.js (STORY list),
+   so each phrase can have its own color.
+   ========================================= */
+:root {
+    --background: #53AC81;                /* palette green (home page paper) */
+    --text: #000000;          /* black text */
+
+    /* NOTEBOOK LINES: thin ruled lines across the page.
+       script.js sets --rule (the gap between lines) to the story's line
+       height, and --rule-offset so the text sits right on the lines. */
+    --rule-color: rgba(255, 255, 255, 0.3);   /* soft see-through white lines on the green */
+    --rule: 40px;
+    --rule-offset: 0px;
+
+    /* PALETTE: Figma's rebrand colors (sampled from the tutorial video).
+       Each highlighted word's color is set in script.js
+       The highlighter colors for the words are brighter versions of these. */
+    --figma-pink: #F7D3CD;
+    --figma-lavender: #CDC6FB;
+    --figma-orange: #EF8B58;
+    --figma-magenta: #E935E3;
+    --figma-periwinkle: #605DF3;
+    --figma-green: #6BD089;
+
+    --pen: #000000;                      /* color of the pen doodles */
+    --caret: var(--figma-periwinkle);    /* focus outlines + link hover */
+
+    --bar-height: 64px;       /* height of the top bar (nav.js updates this to the real height) */
+
+    /* FONTS: free look-alikes of Figma's brand fonts
+       - Schibsted Grotesk: everything (like Figma Sans)
+       - Reenie Beanie: handwritten notes (like Figma Hand) */
+    --font-main: "Schibsted Grotesk", system-ui, -apple-system, Helvetica, Arial, sans-serif;   /* navbar + about page */
+    --font-hand: "Reenie Beanie", "Comic Sans MS", cursive;
+
+    --letter-spacing: -0.02em; /* slightly tight */
+
+    /* DESIGN SYSTEM TOKENS (added in the polish pass): use these instead of typing values.
+       COLORS: the four word colors, at full strength (words) and at 20% (backgrounds) */
+    --blue: #494DE5;
+    --pink: #F198E6;
+    --green: #1EAF7E;
+    --red: #B8200F;
+    --wash-pink: color-mix(in srgb, var(--pink) 20%, white);
+    --wash-blue: color-mix(in srgb, var(--blue) 20%, white);
+    --wash-green: color-mix(in srgb, var(--green) 20%, white);
+    --paper: #FFFFFF;                    /* the hover note's paper */
+    --contact-green: #53AC81;            /* the contact bar */
+    --brick: #A9301F;                    /* the about page's photo words */
+    --navy: #07089C;                     /* hover color on the green home page */
+
+    /* TYPE SCALE */
+    --type-body: clamp(18px, 1.55vw, 24px);   /* paragraphs (about bio + case studies) */
+    --type-h2: clamp(28px, 2.4vw, 38px);      /* section headings */
+    --type-h1: clamp(34px, 3.4vw, 52px);      /* case study titles */
+    --type-small: 16px;                       /* labels, captions */
+
+    /* SPACING AND SHAPES */
+    --gutter: 8vw;                       /* side margins (12vw on phones, see the phone section) */
+    --grid-gap: 90px;                    /* space between Work pictures */
+    --section-gap: 100px;                /* space between case study sections */
+    --radius: 3px;                       /* soft picture corners */
+
+    /* LAYOUT RULES (how pages are built; see APA 7 READING FLOW at the end)
+       1. Side margins: --gutter on Work and the home page, --case-gutter in projects.
+       2. Projects read in ONE column (--apa-col), like an APA 7 paper.
+       3. Headings: level 1 (sections) centered bold; level 2 (claims) flush left
+          bold; level 3 (Synthesis inside Methods) flush left bold italic.
+       4. Every picture in a project is a numbered figure: "Figure 1" (bold),
+          the title (italics), above the picture; an optional "Note." under it.
+          The first figures come right before Research questions.
+       5. Paragraphs: no indent, generous line spacing. */
+
+    /* MOTION: every fade and hover uses these, so they all feel the same */
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* quick start, gentle stop */
+    --dur-fast: 150ms;                   /* small things: notes, fades on words */
+    --dur: 400ms;                        /* pictures: black and white to color */
+}
+
+/* KEEP THE PAGE FROM SCROLLING SIDEWAYS: a doodle or note that pokes past the
+   edge is cut off instead of making a sideways scrollbar.
+   (clip, not hidden, so sticky elements keep working) */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* KEYBOARD FOCUS: every link and button shows a clear outline when you Tab to it */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--caret);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+}
+
+/* SMOOTH SCROLLING
+   - scroll-behavior: smooth = clicking "#work" glides down instead of jumping
+   - scroll-padding-top = stop scrolling one bar-height early,
+     so the fixed top bar never covers a section title */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--bar-height);
+}
+
+/* people who turned on "reduce motion" get an instant jump instead */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* selected text gets a Figma-lavender highlighter */
+::selection {
+    background-color: var(--figma-lavender);
+    color: var(--text);
+}
+
+/* GLOBAL SETUP (same reset as project 1) */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Special Elite", "Courier New", monospace;
-  background-color: #3a3733;
-  color: #ede7db;
+    background-color: var(--background);
+    background-image: none;              /* no notebook lines anywhere */
+    color: var(--text);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: url("images/background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: saturate(0.4);
+/* =========================================
+   TOP BAR (fixed: stays at the top while you scroll)
+   Layout from the mockup: "Work" on the left,
+   "About" and "Contact" on the right, thin line underneath.
+   ========================================= */
+.topbar {
+    position: fixed;                     /* stays put while the page scrolls */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;                         /* sits on top of everything else */
+    background-color: var(--background); /* so text scrolling underneath is hidden */
+    border-bottom: 1px solid var(--text);
 }
 
-.verse1,
-.verse2-4 {
-  --progress: 0;
-  position: relative;
+.nav {
+    display: flex;
+    align-items: center;
+    padding: 20px 10vw;                  /* same side space as the page content (doubled) */
 }
 
-.verse1 {
-  height: 350vh;
-  height: 350svh;
-}
-
-.verse2-4 {
-  overflow-x: clip;
-  height: 450vh;
-  height: 450svh;
-  margin-top: -40vh;
-  margin-top: -40svh;
-}
-
-.scroll-frame {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  width: 100%;
-  overflow: hidden;
-}
-
-.scroll-image {
-  --zoom-start: 1.8;
-  --move-start: -25%;
-
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform:
-    translateY(calc(var(--move-start) * (1 - var(--progress))))
-    scale(calc(var(--zoom-start) - (var(--zoom-start) - 1) * var(--progress)));
-  will-change: transform;
-}
-
-.statue {
-  --grow-start: 1.15;
-
-  position: absolute;
-  left: 14vw;
-  bottom: 0vh;
-  bottom: 0svh;
-  height: 100vh;
-  height: 100svh;
-  width: auto;
-  transform-origin: bottom center;
-  --start-offset: -15vw;
-  --start-drop: 20vh;
-
-  transform:
-    translate(
-      calc((1 - var(--statue-grow, 1)) * var(--start-offset)),
-      calc((1 - var(--statue-grow, 1)) * var(--start-drop))
-    )
-    scale(calc(var(--grow-start) + (1 - var(--grow-start)) * var(--statue-grow, 1)));
-  will-change: transform;
-}
-
-.serpent {
-  position: absolute;
-  left: 12vw;
-  bottom: 3vh;
-  bottom: 3svh;
-  height: 86vh;
-  height: 86svh;
-  width: auto;
-  transform-origin: center bottom;
-  transform:
-    translateY(calc((1 - var(--serpent-climb, 1)) * 110vh))
-    rotate(var(--serpent-tilt, 0deg));
-  will-change: transform;
-}
-
-.verse2-4 .scroll-frame {
-  overflow: visible;
-}
-
-.paseo-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("images/paseo.jpg");
-  background-size: cover;
-  background-position: center;
-  opacity: calc(var(--window-frame, 0) * 100);
-}
-
-.statue-window {
-  --window-top: 3%;
-  --window-left: 11%;
-  --window-right: 45%;
-  --window-bottom: 3%;
-
-  position: absolute;
-  inset: 0;
-  clip-path: inset(
-    calc(var(--window-frame, 0) * var(--window-top))
-    calc(var(--window-frame, 0) * var(--window-right))
-    calc(var(--window-frame, 0) * var(--window-bottom))
-    calc(var(--window-frame, 0) * var(--window-left))
-  );
-}
-
-.window-paper {
-  position: absolute;
-  inset: 0;
-  background-image: url("images/background.png");
-  background-size: cover;
-  background-position: center;
-  filter: saturate(0.4);
-  opacity: calc(var(--window-frame, 0) * 100);
-}
-
-.passport {
-  position: absolute;
-  top: 40vh;
-  top: 40svh;
-  left: 50vw;
-  width: 52vw;
-  height: auto;
-  transform: translateY(-50%) rotate(-6deg);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
-  filter: saturate(0.4);
-  z-index: 2;
-}
-
-.verse5-6 {
-  position: relative;
-}
-
-.dali {
-  position: absolute;
-  top: -30vh;
-  top: -30svh;
-  left: 50vw;
-  height: 110vh;
-  height: 110svh;
-  width: auto;
-}
-
-.verse7-8 {
-  position: relative;
-  height: 230vh;
-  height: 230svh;
-  margin-top: -124vh;
-  margin-top: -124svh;
-}
-
-.gray-tint {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-color: #e4e4e2;
-  opacity: var(--gray, 0);
-  pointer-events: none;
-}
-
-.hair {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 110vw;   /* the lines lie sideways, edge to edge */
-  height: auto;
-  transform-origin: center;
-  /* script.js moves the lines up from below (--hair-y)
-     and gives them a gentle sway (--hair-sway) */
-  transform:
-    translate(-50%, -50%)
-    translateY(var(--hair-y, 0px))
-    translateX(calc(var(--hair-sway, 0) * 1vw))
-    rotate(calc(var(--hair-sway, 0) * 0.6deg));
-  will-change: transform;
-}
-
-.verse7-8 .scroll-frame {
-  z-index: 2;
-}
-
-.verse9-10 {
-  --progress: 0;
-  position: relative;
-  z-index: 1;
-  height: 550vh;
-  height: 550svh;
-  margin-top: -40vh;
-  margin-top: -40svh;
-}
-
-.boy {
-  --frame-top: 18%;
-  --frame-sides: 36%;
-  --frame-bottom: 12%;
-
-  width: 100%;
-  height: 100%;
-  background-image: url(images/5boy.png);
-  background-size: cover;
-  background-position: center;
-  transform: scale(calc(1.2 - var(--boy-open, 0) * 0.2));
-  clip-path: inset(
-    calc(var(--boy-frame, 0) * var(--frame-top))
-    calc(var(--boy-frame, 0) * var(--frame-sides))
-    calc(var(--boy-frame, 0) * var(--frame-bottom))
-    calc(var(--boy-frame, 0) * var(--frame-sides))
-  );
-  will-change: clip-path;
-}
-
-/* Soft top edge while the photo rises under the lines.
-   --boy-fade goes from 1 (soft) to 0 (normal); set in script.js */
-.verse9-10 .scroll-frame {
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, calc(1 - var(--boy-fade, 0))) 0%, black 30%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, calc(1 - var(--boy-fade, 0))) 0%, black 30%);
-}
-
-/* Like the Kafka clock: when the boy is framed,
-   hovering over him shows the river picture */
-.boy.framed:hover {
-  background-image: url(images/6river.jpeg);
-}
-
-/* After the hover moment, the river picture takes over
-   and the frame opens back up to full screen */
-.boy.river {
-  background-image: url(images/6river.jpeg);
-}
-
-.verse5-6 {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 15vh 24px;
-}
-
-/* ===== RIVER BACKGROUND =====
-   Turned on by script.js (class "river-full" on <body>)
-   once the river picture fills the screen. */
-.river-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: url(images/6river.jpeg);
-  background-size: cover;      /* fill the window, no stretching */
-  background-position: center;
-  display: none;
-}
-
-body.river-full .river-bg {
-  display: block;
-}
-
-/* Hide the scrolling copy of the river so only the fixed one shows */
-body.river-full .boy {
-  visibility: hidden;
-}
-
-/* ===== BUTTERFLY ===== */
-.butterfly {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;        /* always in front of the skyline */
-  width: 22vw;
-  height: auto;
-  opacity: 0;              /* hidden until it flies */
-  pointer-events: none;    /* clicks go through it */
-}
-
-body.river-full .butterfly {
-  animation: fly 7s ease-in-out forwards; /* forwards = stay hidden at the end */
-}
-
-/* The flight path:
-   0%   top-right corner
-   45%  centre of the screen
-   100% sinks past the bottom and fades out
-   The small rotate() values make it flutter side to side. */
-@keyframes fly {
-  0%   { transform: translate(78vw, -5vh) rotate(-8deg);  opacity: 0; }
-  8%   { transform: translate(72vw, 3vh)  rotate(6deg);   opacity: 1; }
-  20%  { transform: translate(62vw, 14vh) rotate(-6deg);  opacity: 1; }
-  32%  { transform: translate(52vw, 24vh) rotate(5deg);   opacity: 1; }
-  45%  { transform: translate(39vw, 32vh) rotate(-4deg);  opacity: 1; }
-  60%  { transform: translate(36vw, 50vh) rotate(6deg);   opacity: 1; }
-  75%  { transform: translate(33vw, 70vh) rotate(-5deg);  opacity: 1; }
-  90%  { transform: translate(31vw, 92vh) rotate(4deg);   opacity: 1; }
-  100% { transform: translate(30vw, 110vh) rotate(-3deg); opacity: 0; }
-}
-
-/* ===== SKYLINE (verse 11) =====
-   Scrolls up from the bottom over the fixed river.
-   The negative margin makes it start a little early,
-   so it overlaps the river with no gap. */
-.verse11 {
-  position: relative;
-  z-index: 2;
-  overflow-x: clip;
-  margin-top: -30vh;
-  margin-top: -30svh;
-}
-
-.skyline {
-  display: block;
-  width: 108vw;       /* a bit wider than the screen to hide the */
-  margin-left: -1vw;  /* see-through strips at the image's edges */
-  height: auto;
-}
-
-/* The ground of the skyline continues below it,
-   so there is no gap under the buildings */
-.verse12 {
-  position: relative;
-  z-index: 2;
-  background-color: #000000;
-  margin-top: -6px;   /* tucks under the skyline so no thin line shows */
-  height: 300vh;      /* room to scroll while the faces grow */
-  height: 300svh;
-}
-
-/* ===== FACES (verse 12) =====
-   script.js sets two numbers on .verse12:
-   --faces-rise: 0 = below the screen, 1 = in the middle
-   --faces-grow: 0 = small, 1 = full size */
-.faces {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 65vh;          /* the biggest the faces get */
-  height: 65svh;
-  aspect-ratio: 809 / 1049; /* same shape as the drawing */
-  background-image: url(images/9faces.png);
-  background-size: auto 100%;
-  background-position: 44% center; /* lines the drawing up with the box */
-  background-repeat: no-repeat;
-  transform:
-    translate(-50%, -50%)
-    translateY(calc((1 - var(--faces-rise, 1)) * 75vh))
-    scale(calc(0.35 + 0.65 * var(--faces-grow, 1)));
-}
-
-/* Like the boy and the Kafka clock: hover shows the original drawing */
-.faces:hover {
-  background-image: url(images/9original.jpeg);
-  background-size: cover;
-  background-position: center;
-}
-
-/* ===== POEM =====
-   script.js sets --v on each line: 0 = hidden, 1 = fully visible.
-   The line fades and "dissolves" (blurs) in and out. */
-.poem-line {
-  position: fixed;
-  left: var(--x);
-  top: var(--y);
-  transform: translate(-50%, -50%);
-  z-index: 20;              /* on top of every picture */
-  pointer-events: none;     /* so the mouse can still hover the pictures */
-  margin: 0;
-  white-space: nowrap;      /* keep the line breaks from the PDF */
-  text-align: center;
-  font-size: clamp(14px, 2.1vw, 38px);
-  line-height: 1.35;
-  color: #3a3834;           /* dark text on light pictures */
-  opacity: var(--v, 0);
-  filter: blur(calc((1 - var(--v, 0)) * 6px));
-}
-
-/* White text on the black sections */
-.poem-line.light {
-  color: #ffffff;
-  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8); /* readable over busy pictures */
-}
-
-/* The title is hidden until you hover over the faces */
-.poem-title {
-  visibility: hidden;
-}
-body.faces-hover .poem-title {
-  visibility: visible;
-}
-body.faces-hover .poem-last {
-  visibility: hidden;
-}
-
-@media (max-width: 700px) {
-  .statue {
-    left: 0vw;
-    height: 75vh;
-    height: 75svh;
-  }
-  .serpent {
-    left: 2vw;
-    height: 55vh;
-    height: 55svh;
-  }
-  .dali {
-    left: 10vw;
-    width: 80vw;   /* fits inside narrow screens */
-    height: auto;
-  }
-  .hair {
-    width: 130vw;
-  }
-  .butterfly {
-    width: 40vw;
-  }
-  .poem-line {
-    font-size: 15px;
-  }
-  .boy {
-    --frame-top: 15%;
-    --frame-sides: 18%;
-    --frame-bottom: 15%;
-  }
-  .statue-window {
-    --window-top: 6%;
-    --window-left: 4%;
-    --window-right: 20%;
-    --window-bottom: 6%;
-  }
-  .passport {
-    left: 28vw;
-    width: 76vw;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .poem-line {
-    filter: none;   /* plain fade, no blur */
-  }
-  .verse1,
-  .verse2-4,
-  .verse7-8,
-  .verse9-10,
-  .verse12 {
-    height: auto;
-  }
-  .verse11 {
-    margin-top: 0;
-  }
-  /* No scrolling animation here, so the hover always works */
-  .boy:hover {
-    background-image: url(images/6river.jpeg);
-  }
-  .faces {
+/* "Laura" in the middle of the bar (on every screen size).
+   position: absolute + left 50% + translate(-50%) = exactly centered. */
+.nav {
     position: relative;
-    top: auto;
-    left: auto;
-    display: block;
-    margin: 0 auto;
-    transform: none;
-  }
-  .verse9-10 {
-    margin-top: 0;
-  }
-  .verse2-4,
-  .verse7-8 {
-    margin-top: 0;
-  }
-  .scroll-frame {
-    position: relative;
-  }
-  .hair {
+}
+
+.nav-home {
+    position: absolute;
+    left: 50%;
+    top: 50%;
     transform: translate(-50%, -50%);
-  }
-  .scroll-image,
-  .statue,
-  .serpent {
-    transform: none;
-    will-change: auto;
-  }
-  .passport {
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-main);
+    font-size: 22px;                     /* same size as the other links */
+}
+
+.nav-home:focus-visible {
+    outline: 2px solid var(--caret);
+    outline-offset: 4px;
+}
+
+/* the list of links: no bullets, in a row */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5em;
+    width: 100%;
+}
+
+/* push "About" (the 2nd link) and everything after it to the right */
+.nav-links li:nth-child(2) {
+    margin-left: auto;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;               /* no underlines */
+    font-family: var(--font-main);
+    font-size: 22px;                     /* bigger than before (was 16px) */
+}
+
+/* ACTIVE = the page/section you're viewing (class added by nav.js):
+   full strength while the other links stay faded. No underline. */
+.nav-links a.active {
+    opacity: 1;
+}
+
+/* outline for keyboard users */
+.nav-links a:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--caret);
+    outline-offset: 4px;
+}
+
+/* the hamburger button: hidden on computers (shown in the PHONES section below) */
+.menu-toggle {
+    display: none;
+}
+
+/* =========================================
+   LAYOUT
+   The landing fills exactly one screen. script.js picks the
+   biggest text size at which the WHOLE story (every step) and
+   the "work" arrow fit on it, so the page never has to scroll
+   while the story unfolds.
+   ========================================= */
+.landing {
+    height: 100vh;
+    height: 100dvh;                         /* phones: ignore the browser's address bar */
+    /* bottom: the "press and drag to write" note (about 40px) sits there, plus space
+       above and below it, so the story never runs into it */
+    padding: calc(var(--bar-height) + 8vh) 12vw calc(3vh + 40px + 5vh);   /* top (below the bar), sides (doubled), bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;                 /* the story sits in the middle, top to bottom */
+    overflow: hidden;                        /* never shows a half-cut extra line */
+}
+
+/* =========================================
+   THE STORY: one paragraph, laid out from the start
+   ========================================= */
+.story {
+    max-width: 1250px;                       /* lines stop before the far right edge */
+    margin: 0;                               /* starts on the left (not centered) */
+    font-family: var(--font-main);
+    font-size: 40px;                         /* a starting size: script.js fits it to the screen */
+    letter-spacing: var(--letter-spacing);
+    line-height: 1.75;                       /* room for the (bigger) video frames */
+}
+
+/* the noscript fallback text */
+.story-text-fallback {
+    max-width: 1250px;
+    font-family: var(--font-main);
+    font-size: clamp(26px, 3.4vw, 52px);
+    line-height: 1.4;
+}
+
+/* A step not shown yet: it already takes its place in the layout
+   (so nothing moves later), but it's invisible.
+   visibility: hidden also hides it from screen readers and the Tab key. */
+.step.pending {
+    visibility: hidden;
+}
+
+/* REVEAL ANIMATION: fade in + slide up a little, about 400ms.
+   Text and video are in the same .step, so they animate together.
+   (position: relative + top lets an inline piece of text slide) */
+.step.reveal {
     position: relative;
-    top: auto;
-    left: auto;
-    display: block;
-    width: min(80vw, 620px);
-    margin: 10vh auto;
-    transform: rotate(-6deg);
-  }
-  .dali {
+    animation: step-in 400ms ease-out both;
+}
+
+@keyframes step-in {
+    from { opacity: 0; top: 0.3em; }
+    to   { opacity: 1; top: 0; }
+}
+
+/* REDUCED MOTION: fade only, no slide */
+@media (prefers-reduced-motion: reduce) {
+    .step.reveal {
+        animation-name: step-fade;
+    }
+    @keyframes step-fade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+}
+
+/* the highlighted word + the punctuation right after it never split across lines */
+.word-group {
+    white-space: nowrap;
+}
+
+/* =========================================
+   THE HIGHLIGHTED WORD (a real <button>)
+   Buttons come with their own grey box and font,
+   so first we strip that off to make them look like words.
+   ========================================= */
+.story-word {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;                           /* same font + size as the paragraph */
+    letter-spacing: inherit;
+    line-height: inherit;
+
+    color: var(--accent);                    /* its own color, set by script.js */
+    cursor: pointer;
+    position: relative;                      /* so the pen doodles can sit around it */
+    transition: opacity var(--dur-fast) var(--ease);
+}
+
+/* subtle hover (mouse only): slight fade */
+@media (hover: hover) {
+    .story-word:not(:disabled):hover {
+        opacity: 0.7;
+    }
+}
+
+.story-word:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* already clicked: keeps its color, but it's no longer a control */
+.story-word:disabled {
+    cursor: default;
+    opacity: 1;                              /* browsers grey out disabled buttons: undo that */
+}
+
+/* =========================================
+   PEN DOODLES (the <svg class="doodle"> made in script.js)
+   script.js draws each one at its exact size and animates the
+   pen stroke in. Here we only say where each kind sits.
+   ========================================= */
+.doodle {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;                    /* clicks go through to the word/video */
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* under a highlighted word (waves, loops, zigzag, double line, sparkle) */
+.doodle.under {
+    left: 0;
+    bottom: -0.1em;
+    width: 100%;
+    height: 0.24em;
+}
+
+/* the little shine dashes at a word's top-left corner ("sparkle") */
+.doodle.shine {
+    left: -0.42em;
+    top: -0.05em;
+    width: 0.42em;
+    height: 0.42em;
+}
+
+/* the scribbled circle around the first word */
+.doodle.around {
+    left: -5%;
+    top: 0.02em;
+    width: 110%;
+    height: 1.35em;
+}
+
+/* the frames: the doodle covers the whole clip, around the video */
+.doodle.frame {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* THE FIRST WORD'S HINT: pen circle + a handwritten "click here" with a
+   pen arrow, just BELOW the word (that space is still empty when the page
+   opens). script.js adds .done after the first click: the note fades away
+   (the circle stays, as a doodle). */
+.hand-hint {
+    position: absolute;
+    left: 45%;                               /* starts under the middle of the word */
+    top: 1.45em;                             /* just below the circle (in the hint's own size) */
+    display: flex;
+    align-items: flex-start;
+    gap: 0.1em;
+    pointer-events: none;
+    white-space: nowrap;
+    color: var(--pen);
+    font-family: var(--font-hand);           /* handwritten, like Figma Hand */
+    font-size: 0.95em;                       /* relative to the story text (Reenie Beanie runs small) */
+    line-height: 1;
+    letter-spacing: 0;
+    animation: hint-in 400ms ease-out 800ms both;   /* appears after the circle is drawn */
+}
+
+/* the arrow sits next to the words (not on top of the text like other doodles).
+   rotate(180deg) flips it so it curls UP toward the word. */
+.hand-hint .hint-arrow {
     position: relative;
-    top: auto;
-    left: auto;
+    width: 1.3em;
+    height: 1em;
+    margin-top: -0.05em;                     /* its tip touches the bottom of the circle */
+    transform: rotate(180deg);
+}
+
+.hand-hint span {
+    margin-top: 0.45em;                      /* the words sit next to the arrow's tail */
+}
+
+.first-hint.done .hand-hint {
+    animation: hint-out 400ms ease forwards;
+}
+
+@keyframes hint-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes hint-out {
+    to { opacity: 0; }
+}
+
+/* =========================================
+   INLINE VIDEOS in hand-drawn frames
+   Each frame type gives the video screen a different size
+   and leaves room (padding) for its drawing:
+   browser = top bar · laptop = keyboard base · phone = rounded body
+   camera = viewfinder bump + button on top.
+   Sizes are in "em", so they grow with the text.
+   ========================================= */
+.clip {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;                  /* centered on the line of text */
+    margin: 0 0.18em;
+    line-height: 0;
+}
+
+/* the "screen": shows the poster image until the video plays */
+.clip-screen {
     display: block;
-    height: 70vh;
-    height: 70svh;
+    width: 3em;                              /* bigger videos: was 1.9em × 1.05em */
+    height: 1.3em;
+    border-radius: 2px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.clip-screen video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                       /* fills the screen without stretching */
+}
+
+.clip-browser { padding: 0.3em 0.06em 0.06em; }
+.clip-laptop  { padding: 0.08em 0.28em 0.2em; }
+.clip-laptop .clip-screen  { width: 2.75em; height: 1.25em; }
+.clip-phone   { padding: 0.1em 0.3em 0.1em 0.24em; }
+.clip-phone .clip-screen   { width: 2.8em; height: 1.18em; border-radius: 6px; }
+.clip-camera  { padding: 0.42em 0.12em 0.1em; }
+.clip-camera .clip-screen  { width: 2.55em; height: 1.15em; }
+
+/* reduced motion: the frame is a play button */
+.clip[role="button"] {
+    cursor: pointer;
+}
+.clip:focus-visible {
+    outline: 2px solid var(--caret);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   END OF THE STORY: "work" + a hand-drawn arrow pointing down,
+   centered under the paragraph. It's one link to the Work section.
+   ========================================= */
+
+/* the arrow is a doodle, but here it sits in the flow (not on top of text) */
+
+/* =========================================
+   PAGE SECTIONS (Work, About me, Contact)
+   ========================================= */
+.page-section {
+    max-width: 1200px;
     margin: 0 auto;
-  }
+    padding: 80px 10vw;
+}
+
+/* WORK: right after the story, on the same slowly changing background as the
+   home page (no background of its own, so the page's color shows through).
+   Layout measured from katrinaromulo.com: a 2-column grid where every picture
+   is the same size (4:3), with 4% of the window as the side margins and
+   90px between the pictures, and no names. */
+#work {
+    max-width: none;                     /* the grid reaches both edges of the window */
+    padding: 64px var(--gutter) 0;                 /* space on top, 4% of the window on the sides (the contact bar closes the bottom) */
+}
+
+/* the grid: 2 equal columns ("1fr 1fr" = each takes half the space) */
+.work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--grid-gap);                /* the same space between columns and between rows */
+}
+
+/* the picture or video: every one the same shape (4:3, like katrinaromulo.com), filling its box.
+   object-fit: cover = fill the box and trim the edges that don't fit
+   (like a photo print), so nothing is squashed. */
+.work-card img,
+.work-card video {
+    display: block;
+    width: 100%;
+    height: auto;                        /* the frame's height comes from aspect-ratio below */
+    aspect-ratio: 16 / 9;                /* like helens.design: the frame matches the screen
+                                            recordings (most are about 16:9), so nothing is cut off */
+    object-fit: cover;
+    border-radius: var(--radius);                  /* softly rounded corners, like helens.design */
+}
+
+/* HOVER NOTE (work-notes.js): a small paper note that follows the cursor
+   over a project picture. Same design language as the rest of the site:
+   black pen outline, a slight tilt like a note stuck on the page, the title
+   in the main font, the role in handwriting, and an offset "shadow" in one of
+   the four story colors (blue, pink, green, red), one per project in turn. */
+.work-note {
+    position: fixed;                     /* placed next to the cursor by work-notes.js */
+    left: 0;
+    top: 0;
+    z-index: 20;                         /* above the pictures and the top bar */
+    max-width: 320px;
+    padding: 10px 14px 8px;
+    background-color: var(--paper);
+    border: 2px solid var(--pen);        /* black pen outline */
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--note-color, var(--blue));   /* the colored offset */
+    color: var(--text);
+    pointer-events: none;                /* never blocks the hover underneath */
+    opacity: 0;
+    /* where it sits: set by work-notes.js. "translate" is kept apart from
+       "transform" so only the fade and grow are animated, never the position:
+       the note sticks to the cursor with no lag. */
+    translate: var(--x, 0px) var(--y, 0px);
+    transform: rotate(-2deg) scale(0.96);
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    will-change: translate;              /* smoother movement */
+}
+
+.work-note.show {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1);
+}
+
+/* the title, in the main font */
+.work-note-title {
+    display: block;
+    font-family: var(--font-main);
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: var(--letter-spacing);
+}
+
+/* the role and who it was for, handwritten */
+.work-note-role {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-hand);
+    font-size: 26px;
+    line-height: 1;
+    white-space: nowrap;                 /* keep "researcher + designer · academic" on one line */
+}
+
+/* less motion: the note just appears, no grow */
+@media (prefers-reduced-motion: reduce) {
+    .work-note { transition: none; }
+}
+
+/* MILA: the photo is tall, so the middle crop cut off the ear device.
+   object-position: 50% 21% = keep it centered left to right, but show the
+   part about a fifth of the way down: the whole ear and the device. */
+.work-card .mila-image {
+    object-position: 50% 21%;
+}
+
+/* BLACK AND WHITE UNTIL HOVERED
+   grayscale(1) = no color; hovering a picture brings its color back,
+   with a short fade (transition). Only on screens with a mouse
+   ("hover: hover"): phones can't hover, so there the pictures stay in color. */
+@media (hover: hover) {
+    .work-card img,
+    .work-card video {
+        filter: grayscale(1);
+        transition: filter var(--dur) var(--ease);
+    }
+
+    .work-card:hover img,
+    .work-card:hover video,
+    .work-card:focus-within img,         /* keyboard users get the color too */
+    .work-card:focus-within video {
+        filter: grayscale(0);
+    }
+}
+
+/* =========================================
+   ABOUT PAGE (inspired by Leta Sobierajski)
+   Photo on the left, bio on the right, contact bar at the bottom.
+   ========================================= */
+.about {
+    display: grid;
+    /* two columns: the photo takes the width it needs, the text gets the rest */
+    grid-template-columns: auto minmax(0, 620px);
+    justify-content: center;             /* the pair sits in the middle of the page */
+    align-items: start;                  /* text starts at the top of the photo */
+    gap: 9vw;                            /* space between the photo and the text */
+    /* top: room for the top bar + the handwritten notes (at least 64px) */
+    --top-gap: max(9vh, 72px);
+    padding: calc(var(--bar-height) + var(--top-gap)) 18vw 0;  /* 18vw = wide side margins (doubled) */
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* BACKGROUND (about page only, body class="about-page"): bright pink.
+   To try another color, change --page-color.
+   background-image: none = no notebook lines on this page.
+   Black text on it is easy to read. */
+.about-page {
+    --page-color: #E49CE2;                /* palette orchid */
+    background-color: var(--page-color);
+    background-image: none;
+}
+
+/* the top bar (and the phone menu panel) take the same color here,
+   so the page is one block of color */
+.about-page .topbar,
+.about-page .nav-links {
+    background-color: var(--page-color);
+}
+
+/* PIN BOARD: the spot where the photo hangs.
+   position: relative = the pin and the note are placed on top of it.
+   padding-top leaves room for the pin above the photo. */
+.pin-board {
+    position: relative;
+    width: fit-content;                  /* only as wide as the photo, so the pin is centered on it */
+    padding-top: 14px;
+}
+
+/* PINNED PHOTO CARD: a printed photo with a white border and a soft shadow.
+   transform-origin = the pivot point, right where the pin goes in
+   (top center), so tilting and swinging happen around the pin. */
+.pin-card {
+    --tilt: -2.5deg;                     /* how crooked it hangs */
+    position: relative;                  /* the doodle shadow is placed against it */
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 0;
+    user-select: none;                   /* dragging scratches instead of selecting the page */
+    -webkit-user-select: none;           /* the same, for Safari */
+}
+
+/* DOODLE SHADOW: a hand-drawn copy of the photo's outline, shifted down
+   and to the right, filled with diagonal pen hatching.
+   z-index: -1 = behind the photo (but still on top of the page color). */
+.doodle-shadow {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pen);
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+/* SWING: added by about.js when a new photo appears.
+   It rocks around the pin and slowly settles back to its tilt. */
+.pin-card.swing {
+    animation: swing 1.4s ease-out;
+}
+
+@keyframes swing {
+    0%   { transform: rotate(var(--tilt)); }
+    20%  { transform: rotate(3.5deg); }
+    45%  { transform: rotate(-5deg); }
+    68%  { transform: rotate(0.5deg); }
+    85%  { transform: rotate(-3.2deg); }
+    100% { transform: rotate(var(--tilt)); }
+}
+
+/* PHOTO FRAME: as tall as the screen allows (like Leta's photo),
+   always 4:5, never more than about half the page wide.
+   The 22px is the print's white border (10 + 12). */
+.portrait-frame {
+    position: relative;
+    /* width = the smallest of: 45% of the page, what fits on screen, and
+       what keeps the photo no taller than the text (--text-h, measured by about.js).
+       aspect-ratio (4:5) then sets the height. */
+    width: min(45vw,
+               calc((100dvh - var(--bar-height) - var(--top-gap) - 48px - 16px) * 0.8),   /* 48px = the contact bar */
+               calc((var(--text-h, 2000px) - 30px) * 0.8 * 0.8));   /* 30px = room for the pin and the tilt; the last 0.8 = photo 20% shorter than the text */
+    aspect-ratio: 4 / 5;
+}
+
+/* the photo fills the frame */
+.portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                   /* crops instead of stretching */
+}
+
+/* SCRATCH CANVAS: sits exactly on top of the photo. You drag on it and
+   about.js paints the next photo in, wherever you scratch. */
+.scratch-canvas {
+    position: absolute;
+    inset: 0;                            /* top/right/bottom/left all 0 = same size as the photo */
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;                   /* a precise "drawing" cursor */
+    -webkit-touch-callout: none;         /* iPhone: no "save image" pop-up on a long press */
+    touch-action: pan-y;                 /* phones: side-to-side drags scratch, up-down still scrolls */
+}
+
+/* PUSH PIN: a black pen doodle, centered at the top, poking into the photo */
+.push-pin {
+    position: absolute;
+    top: -5px;                           /* the base rests on the photo, the needle goes in */
+    left: 50%;
+    width: 30px;
+    height: 39px;
+    transform: translateX(-50%) rotate(8deg);   /* a little crooked, like it was pushed in by hand */
+    overflow: visible;
+    fill: none;
+    stroke: var(--pen);                  /* black pen, like the other doodles */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* the pin's top, body and base are filled white, so lines behind them are hidden */
+.push-pin .pin-part {
+    fill: var(--paper);
+}
+
+/* DOODLE NOTE: handwritten, above the photo's top-right, with a pen arrow
+   curling down into the photo (same style as "click here" on the home page) */
+.about-hint {
+    position: absolute;
+    left: 62%;
+    bottom: calc(100% + 4px);            /* fully above the photo; the arrow's tip stops just short of it */
+    display: flex;
+    align-items: flex-start;
+    gap: 0.1em;
+    font-family: var(--font-hand);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--pen);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: hint-in 400ms ease-out 600ms both;
+}
+
+/* the arrow: the same loopy pen arrow as "click here", flipped
+   (scaleX(-1)) so it points down-LEFT into the photo */
+.about-hint-arrow {
+    width: 1.6em;
+    height: 1.4em;
+    margin-top: 0.3em;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: scaleX(-1);
+}
+
+/* hidden after a photo is revealed (about.js adds "done") */
+.about-hint.done {
+    animation: hint-out 400ms ease forwards;
+}
+
+/* BIO TEXT: like Leta's, paragraphs flow on with no gap,
+   and every paragraph after the first starts indented. */
+.about-text p {
+    /* --about-font is set by about.js so everything fits on one screen;
+       the clamp() is the fallback (and the size on phones) */
+    font-size: var(--about-font, var(--type-body));
+    line-height: 1.6;
+    letter-spacing: var(--letter-spacing);
+}
+
+/* no indents and no extra space: paragraphs follow each other at the
+   same spacing as the lines */
+
+/* links inside the bio: black with a thin underline */
+.about-text a {
+    color: var(--text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+/* PHOTO WORDS: buttons that look like plain words with a pen doodle on them
+   (about.js draws the doodle, like the highlighted words on the home page).
+   position: relative = the doodle and the note are placed on the word. */
+.photo-word {
+    position: relative;
+    font: inherit;                       /* same font and size as the text around it */
+    letter-spacing: inherit;
+    color: var(--brick);                 /* palette brick red */
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-indent: 0;
+}
+
+/* the circle doodle on a word gets extra room, so short words like "Hi!" fit inside */
+.photo-word .doodle.around {
+    left: -0.3em;
+    width: calc(100% + 0.6em);
+    top: -0.12em;
+    height: 1.4em;
+}
+
+/* the text block: position: relative = the word note is placed above it */
+.about-text {
+    position: relative;
+}
+
+/* WORD NOTE: "(click a word to pick a photo)", handwritten, above the
+   text. The words bounce gently. Fades out after your first click. */
+.word-hint {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);            /* above the word, clear of its circle doodle */
+    font-family: var(--font-hand);
+    font-size: 30px;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--pen);
+    pointer-events: none;
+    animation: hint-in 400ms ease-out 1.6s both;   /* after the doodles are drawn */
+}
+
+/* safety: an old cached about.js could still add an arrow here; never show it */
+.word-hint svg {
+    display: none;
+}
+
+/* the bounce lives on the inner text, so it doesn't fight the fade-in */
+.word-hint span {
+    display: inline-block;               /* transform only works on blocks */
+    animation: bounce 1.1s ease-in-out 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    30%      { transform: translateY(-7px); }    /* up */
+    55%      { transform: translateY(0); }       /* land */
+    70%      { transform: translateY(-2px); }    /* little second hop */
+}
+
+/* less motion: no bouncing */
+@media (prefers-reduced-motion: reduce) {
+    .word-hint span { animation: none; }
+}
+
+.word-hint.done {
+    animation: hint-out 400ms ease forwards;
+}
+
+.photo-word:focus-visible {
+    outline: 2px solid var(--caret);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+}
+
+/* CONTACT BAR (about page, like Leta Sobierajski's): fixed to the bottom
+   of the screen, full width, links centered. Palette green, the home page
+   color, so the two pages connect. */
+.contact-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;                         /* on top of the page, like the top bar */
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--contact-green);   /* palette green */
+}
+
+.contact-links {
+    list-style: none;
+    display: flex;
+    gap: 56px;                           /* space between Email and LinkedIn */
+}
+
+.contact-links a {
+    font-family: var(--font-main);
+    font-size: 22px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.contact-links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+/* THE SAME BAR ON THE WORK SECTION (home page).
+   position: sticky (instead of fixed) = it sits at the end of the Work section,
+   and while any of the Work section is on screen it sticks to the bottom of
+   the screen. Above Work (the story) it stays hidden.
+   The negative side margins undo the section's side padding, so the bar
+   reaches both edges of the window, like on the about page. */
+.contact-bar.work-contact {
+    position: sticky;
+    margin: var(--grid-gap) calc(-1 * var(--gutter)) 0;                 /* 90px below the last pictures; -4vw = full width */
+}
+
+/* the page leaves room at the bottom, so the bar never covers the text */
+.about-page main {
+    padding-bottom: 48px;                /* = the contact bar's height */
+}
+
+/* on computers the about section is only as tall as its content,
+   so nothing makes the page scroll */
+@media (min-width: 601px) {
+    .about-page .about {
+        min-height: 0;
+    }
+}
+
+/* CONTACT section (no longer used on the about page; kept in case you want it back) */
+.contact {
+    padding-bottom: 120px;
+}
+
+/* =========================================
+   HIDDEN FOR SCREEN READERS ONLY
+   ========================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* =========================================
+   PHONES
+   ========================================= */
+@media (max-width: 600px) {
+    /* phones: a bit more room on the sides (used by Work and the case studies) */
+    :root {
+        --gutter: 12vw;
+    }
+
+    .landing {
+        padding: calc(var(--bar-height) + 4vh) 12vw calc(2vh + 40px + 3vh);
+    }
+
+    /* --- TOP BAR ON PHONES --- */
+    .nav {
+        justify-content: flex-end;     /* hamburger on the right */
+        padding: 14px 12vw;
+    }
+
+    /* show the hamburger button */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 36px;
+        height: 36px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* the three lines of the hamburger */
+    .menu-toggle .bar {
+        display: block;
+        width: 24px;
+        height: 2px;
+        margin: 0 auto;
+        background-color: var(--text);
+        transition: transform var(--dur-fast) var(--ease);
+    }
+
+    /* when the menu is open, the 3 lines turn into an X */
+    .menu-open .menu-toggle .bar:nth-child(2) { transform: translateY(7px) rotate(45deg); }
+    .menu-open .menu-toggle .bar:nth-child(3) { transform: scaleX(0); }
+    .menu-open .menu-toggle .bar:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
+    /* (nth-child starts at 2 because the hidden "Menu" text is child 1) */
+
+    /* the links: a panel under the bar, hidden until the menu opens */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;                     /* right under the bar */
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 12vw 20px;
+        background-color: var(--background);
+        border-bottom: 1px solid var(--text);
+    }
+
+    .menu-open .nav-links {
+        display: flex;
+    }
+
+    /* no "push right" in the stacked menu */
+    .nav-links li:nth-child(2) {
+        margin-left: 0;
+    }
+
+    /* big tap targets */
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 26px;
+    }
+
+    /* sections stack in one column */
+    /* phones: the Work grid becomes one column */
+    .work-grid {
+        grid-template-columns: 1fr;      /* one picture per row */
+        gap: 24px;
+    }
+    #work {
+        padding: 36px var(--gutter) 0;
+    }
+    .contact-bar.work-contact {
+        margin: 48px calc(-1 * var(--gutter)) 0;             /* full width again (the side padding here is 6vw) */
+    }
+
+    .page-section {
+        padding: 56px 12vw;
+    }
+    /* ABOUT on phones: photo on top, text underneath */
+    .about {
+        grid-template-columns: 1fr;
+        gap: 72px;                       /* room for the word note between photo and text */
+        padding: calc(var(--bar-height) + 64px) 12vw 24px;  /* room for the note above the photo */
+        min-height: 0;
+    }
+    .portrait-frame {
+        width: 100%;
+        height: auto;
+        max-width: none;
+    }
+    .pin-board {
+        width: auto;                     /* phones: the photo spans the column */
+        padding-right: 14px;             /* room for the doodle shadow, so the page doesn't get wider */
+    }
+    .about-hint {
+        left: 56%;                       /* phones: right of the pin, and still fits */
+        font-size: 26px;
+    }
+    .word-hint {
+        font-size: 26px;                 /* phones: a bit smaller, so the note fits */
+    }
+}
+
+/* HOME PAGE: black type, with no notebook lines
+   (these settings apply to this page only; the highlighted words keep
+   their own colors from script.js) */
+.notebook-page {
+    --text: #000000;
+    color: var(--text);
+    background-image: none;              /* no notebook lines */
+}
+
+/* THE BACKGROUND SLOWLY CHANGES COLOR (inspired by fordhamweb.github.io, whose
+   page fades from color to color over 60 seconds, back and forth; here it is faster, 30 seconds).
+   Here: pink -> blue -> green, then back again ("alternate").
+   Each color is at 20% strength: color-mix(... 20%, white) = 20% of the color
+   blended into white, which looks the same as the color at 20% opacity on a
+   white page, but stays solid (so the top bar still hides the text scrolling
+   under it). The highlighted words use the same 3 colors at full strength
+   (script.js). The top bar runs the same animation, so the two always match,
+   and the Work section has no background of its own. */
+.notebook-page,
+.notebook-page .topbar,
+.case-page,                              /* the case study pages share the same background */
+.case-page .topbar {
+    animation: color-drift 30s linear infinite alternate;   /* 30s = one pass pink -> blue -> green */
+}
+
+@keyframes color-drift {
+    0%   { background-color: var(--wash-pink); }   /* pink */
+    50%  { background-color: var(--wash-blue); }   /* blue */
+    100% { background-color: var(--wash-green); }   /* green */
+}
+
+/* people who turned on "reduce motion" get the plain pink */
+@media (prefers-reduced-motion: reduce) {
+    .notebook-page,
+    .notebook-page .topbar,
+    .case-page,
+    .case-page .topbar {
+        animation: none;
+        background-color: var(--wash-pink);
+    }
+}
+
+/* =========================================
+   PENCIL (home page only: body class="notebook-page")
+   The cursor is a little pencil (an SVG written into the CSS).
+   The pencil is 48px (the drawing is 32 units, shown 1.5x bigger).
+   "8 40" = the hotspot: the pencil's tip, so clicks happen where it points.
+   It applies to everything on the page, links and buttons included.
+   ========================================= */
+.notebook-page,
+.notebook-page * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 32 32'%3E%3Cg transform='rotate%28-45 16 16%29' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M0.6 16 L8 12.6 L8 19.4 Z' fill='%23F3D6A2'/%3E%3Cpath d='M0.6 16 L3.4 14.7 L3.4 17.3 Z' fill='%23000'/%3E%3Crect x='8' y='12.6' width='16.5' height='6.8' fill='%23FFD54A'/%3E%3Cpath d='M8 16 H24.5' stroke-width='0.7'/%3E%3Crect x='24.5' y='12.6' width='3' height='6.8' fill='%23C9C9C9'/%3E%3Crect x='27.5' y='12.6' width='3.8' height='6.8' rx='1.4' fill='%23F7A8A8'/%3E%3C/g%3E%3C/svg%3E") 8 40, auto !important;
+}
+
+/* the Work section: back to the normal cursor (no pencil there).
+   "#work" beats ".notebook-page" because an id is more specific than a class. */
+.notebook-page #work,
+.notebook-page #work * {
+    cursor: auto !important;
+}
+
+/* the canvas pencil.js draws on: the size of the whole page, behind everything */
+.pencil-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;                /* clicks go through to the page */
+}
+
+/* the page content sits above the pencil marks, so the text stays clean */
+.notebook-page main {
+    position: relative;
+    z-index: 1;
+}
+
+/* PENCIL NOTE: "press and drag to write", handwritten, with a little
+   pencil squiggle, in the bottom-right corner of the first screen.
+   pencil.js adds it (mouse and trackpad only, where the pencil works). */
+.notebook-page .landing {
+    position: relative;                  /* the note is placed against the first screen */
+}
+
+.pencil-note {
+    position: absolute;
+    right: 12vw;                         /* same side margin as the story */
+    bottom: 3vh;                         /* same bottom margin as the first screen */
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-hand);       /* handwritten, like the other notes */
+    font-size: 38px;                     /* about the size of the "click here" note */
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--pen);
+    pointer-events: none;                /* you can draw right over it */
+    animation: hint-in 400ms ease-out 1.2s both;   /* fades in shortly after the page opens */
+}
+
+/* the squiggle: a pen line drawn in, like the other doodles */
+.pencil-squiggle {
+    width: 64px;
+    height: 26px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 140;               /* longer than the line, so it can "draw" itself */
+    stroke-dashoffset: 140;
+    animation: squiggle-draw 900ms ease-out 1.4s forwards;
+}
+
+@keyframes squiggle-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* less motion: the squiggle is just there */
+@media (prefers-reduced-motion: reduce) {
+    .pencil-squiggle { animation: none; stroke-dashoffset: 0; }
+}
+
+/* =========================================
+   CASE STUDY PAGES (work/*.html, body class="case-page")
+   The layout Laura set on the design canvas (inspired by katrinaromulo.com):
+   - a big 16:9 picture or video at the top (the size of Kat's: 92% of
+     the window, centered). Videos grow to fill the screen as you scroll,
+     then shrink back.
+   - the title, a one-line hook, then the story and the snapshot side by side
+   - then it alternates: a text frame (two balanced columns of equal height),
+     then a picture section, then text, then pictures...
+   - small pictures (charts, screenshots) never stand alone: they come in
+     pairs, or beside the text they belong to. Only big photos and videos
+     take the full width.
+   - figures are numbered and captioned like an APA 7 paper:
+     "Figure 1" in bold, the title in italics, above the picture
+   - More work at the end (the Work grid continues)
+   ========================================= */
+.case-page {
+    --text: #000000;                     /* black text, like the home page */
+    --case-gutter: clamp(40px, 20vw, 320px);   /* generous side margins (doubled), like a paper */
+    --case-gap: 56px;                    /* space between text frames and pictures */
+    --case-col-gap: 40px;                /* space between the two text columns */
+    --case-body: clamp(15px, 1.05vw, 16px);    /* body text (scaled to the narrower page) */
+    --case-h1: clamp(28px, 2.4vw, 34px);
+    --case-h2: clamp(19px, 1.5vw, 22px);
+    --case-small: 13px;                  /* captions, notes */
+    --case-label: 12px;                  /* small labels */
+    --case-table: 14px;                  /* the at-a-glance table */
+    color: var(--text);
+}
+
+.case {
+    padding: calc(var(--bar-height) + 40px) var(--case-gutter) 160px;   /* room for the top bar and the contact bar */
+    font-family: var(--font-main);
+    letter-spacing: var(--letter-spacing);
+}
+
+.case p,
+.case li {
+    font-size: var(--case-body);
+    line-height: 1.6;
+}
+.case p + p {
+    margin-top: 12px;
+}
+
+/* ---------- 1. THE BIG PICTURE ---------- */
+/* as wide as the text column (the page's key visual) */
+.case-hero .hero-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+.case-hero .mila-hero {
+    object-position: 50% 22%;            /* MILA's photo is tall: show the ear */
+}
+
+/* VIDEOS: grow to the full screen as you scroll, then shrink back.
+   How: the video sits in a tall box (250% of the screen) and stays stuck
+   in the middle of the screen while that box scrolls past (sticky).
+   The scroll position drives the size (animation-timeline: view()).
+   Only in browsers that can do this, and never with "reduce motion":
+   everywhere else the video simply stays its normal size. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .case-hero.is-video {
+            --hero-w: calc(100vw - 2 * var(--case-gutter));   /* the text column's width */
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            height: 250vh;
+            view-timeline-name: --hero;
+            /* when the video is back to normal it sits in the middle of the
+               screen, with empty space under it: pull the title up into that
+               space so it starts right under the video */
+            margin-bottom: calc((100vh - var(--hero-w) * 9 / 16) / -2);
+        }
+        .case-hero.is-video .hero-stick {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .case-hero.is-video .hero-media {
+            width: var(--hero-w);
+            animation: hero-grow linear both;
+            animation-timeline: --hero;
+            animation-range: contain 0% contain 100%;
+        }
+    }
+}
+@keyframes hero-grow {
+    0%, 100% { width: var(--hero-w); height: calc(var(--hero-w) * 9 / 16); border-radius: var(--radius); }   /* normal (16:9) */
+    40%, 60% { width: 100vw; height: 100vh; border-radius: 0; }                                         /* the whole screen */
+}
+
+/* ---------- 2. TITLE AND HOOK ---------- */
+.case-title {
+    margin-top: 32px;
+    font-size: var(--case-h1);
+    font-weight: 400;
+    line-height: 1.1;
+}
+.case-hook {
+    margin: 0;                           /* the hook is the first paragraph of the story, same size as the rest */
+}
+
+/* ---------- 3. INTRO: story + snapshot ---------- */
+.case-intro {
+    margin-top: 20px;                    /* the hook and the snapshot both start right under the title */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--case-col-gap);
+}
+.case-snapshot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.case-snapshot dt {
+    font-size: var(--case-label);
+    font-weight: 500;                    /* small bold label over plain text */
+    line-height: 1.3;
+}
+.case-snapshot dd {
+    font-size: var(--case-table);
+    line-height: 1.45;
+}
+
+/* ---------- 4. TEXT FRAMES: two balanced columns ---------- */
+/* The sections of a frame flow through two columns like a newspaper, and the
+   browser balances them, so both columns always end at the same height
+   (no empty space under a short section). */
+
+.case-more-title {
+    font-size: var(--case-h2);
+    font-weight: 500;                    /* level 1 heading: bold (APA style) */
+    line-height: 1.2;
+    margin-bottom: 10px;
+    break-after: avoid;                  /* a heading never sits alone at the bottom of a column */
+}
+
+/* lists inside a section */
+
+/* INSIGHTS: numbered; each one a claim (bold, level 2 heading), the evidence, then "So what" */
+.case-insights {
+    list-style: none;
+    padding-left: 0 !important;
+    counter-reset: insight;
+}
+.case-insights + .case-insights {
+    margin-top: 18px;                    /* the list can come in two parts */
+}
+.case-insights > li {
+    counter-increment: insight;
+    break-inside: avoid;                 /* an insight stays whole: its claim never separates from its evidence */
+}
+.case-insights h3 {
+    break-after: avoid;                  /* ...but a claim always stays with its evidence */
+}
+.case-insights > li + li {
+    margin-top: 18px !important;
+}
+.case-insights h3 {
+    font-size: var(--case-body);
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+.case-insights h3::before {
+    content: counter(insight) ". ";      /* 1. 2. 3. ... */
+}
+
+/* labels like "So what:" and "Confirmed:": the same font, a bit bolder */
+.case-page .hand {
+    font-family: var(--font-main);
+    font-size: 1em;
+    font-weight: 500;
+    margin-right: 4px;
+}
+
+/* ---------- PICTURE SECTIONS ---------- */
+/* pair = two charts side by side (same width); wide = a big photo or video
+   across the whole text column; beside = a chart next to its text */
+
+.case-fig img,
+.case-fig video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+/* FIGURE CAPTIONS (APA 7): number in bold, title in italics, above the picture */
+.case-fig figcaption {
+    margin-bottom: 8px;
+    font-size: var(--case-small);
+    line-height: 1.4;
+}
+.fig-num {
+    display: block;
+    font-weight: 500;
+}
+.fig-title {
+    display: block;
+    font-style: italic;
+}
+/* a note under a figure: "Note." in italics, then the text */
+.fig-note {
+    grid-column: 1 / -1;
+    font-size: var(--case-small) !important;
+    line-height: 1.4 !important;
+}
+
+/* A FIGURE ALONE + TEXT side by side: the figure on the left, the text on
+   the right, centered top to bottom against the figure (so a short text
+   doesn't hang at the top with empty space under it) */
+
+/* ---------- CREDITS ---------- */
+
+/* ---------- 5. MORE WORK: the Work grid continues ---------- */
+.case-more {
+    margin-top: calc(var(--case-gap) * 1.5);
+}
+.case-more-title {
+    margin-bottom: 32px;
+}
+/* in the case studies the Work grid fits the narrower text column */
+.case-more .work-grid {
+    gap: 48px;
+}
+
+/* the Work grid's pictures are links: no link styling */
+.work-card a {
+    display: block;
+    color: inherit;
+}
+
+/* ---------- PHONES AND SMALL TABLETS: one column ---------- */
+@media (max-width: 800px) {
+    .case-page {
+        --case-gutter: 12vw;             /* doubled from 6vw */
+        --case-gap: 40px;
+    }
+    .case-intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    
+    .case-snapshot {
+        margin-top: 24px;
+    }
+    
+    .case-more .work-grid {
+        gap: 24px;
+    }
+}
+
+/* ---------- SECTION ROWS (two columns, each section in its own column) ----------
+   Rules: photos get their own section (the first one right before Research
+   questions); Synthesis goes inside Methods as a subsection unless that makes
+   the row lopsided; no section is ever left alone in a row (it joins the
+   shorter column of a nearby row, or sits beside a figure). */
+
+/* a subsection inside a section (like Synthesis inside Methods) */
+.case-sub {
+    margin: 18px 0 6px;
+    font-size: var(--case-body);
+    font-weight: 500;
+    font-style: italic;                  /* APA level 3 heading: bold italic */
+}
+
+/* three charts side by side (only when one chart has nowhere else to go) */
+
+/* FIGURES SIDE BY SIDE: every frame in a row is the same size.
+   Each picture sits in a 3:2 frame (the shape of most charts) and is
+   fitted inside it without cropping ("contain"), on white like the charts.
+   The frames line up at the bottom, even if one caption is longer. */
+
+/* =========================================
+   APA 7 READING FLOW (project pages)
+   Replaces the side-by-side rows: everything reads top to bottom in ONE
+   column, like a published APA 7 paper:
+   - one centered column of comfortable width (about 70 characters a line)
+   - Level 1 headings (sections): centered, bold
+   - Level 2 headings (insight claims): flush left, bold
+   - Level 3 headings (Synthesis inside Methods): flush left, bold italic
+   - paragraphs: no indent, generous line spacing
+   - figures: "Figure N" in bold, the title in italics, above the picture,
+     as wide as the column; an optional "Note." under it
+   - "At a glance": a simple table with lines only above and below
+   The big picture at the top and More work keep the full width.
+   ========================================= */
+.case-page {
+    --apa-col: 720px;                    /* the reading column */
+}
+.case-title,
+.case-intro,
+.apa-section,
+.case-fig {
+    max-width: var(--apa-col);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* title: centered and bold, like an APA paper's title */
+.case-title {
+    margin-top: 40px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* intro: the hook and story in one column, then the at-a-glance table */
+.case-intro {
+    display: block;
+    margin-top: 28px;
+}
+.case-story p,
+.apa-section > p,
+.apa-section .case-sub + p,
+.apa-section h3 + p {
+    text-indent: 0;                      /* no indented first lines */
+    line-height: 1.8;                    /* comfortable, close to a paper's spacing */
+}
+.case-snapshot {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 32px;
+    row-gap: 0;
+    border-top: 1px solid var(--text);   /* APA tables: lines above and below only */
+    border-bottom: 1px solid var(--text);
+    padding: 10px 0;
+}
+.case-snapshot dt,
+.case-snapshot dd {
+    padding: 6px 0;
+    font-size: var(--case-table) !important;
+    line-height: 1.5 !important;
+}
+.case-snapshot dt {
+    font-weight: 500;
+}
+
+/* sections */
+.apa-section {
+    margin-top: var(--case-gap);
+}
+.apa-section h2 {
+    text-align: center;                  /* APA level 1 */
+    font-size: var(--case-h2);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+.apa-section ol,
+.apa-section ul {
+    padding-left: 2em;
+    line-height: 1.8;
+}
+.apa-section li + li {
+    margin-top: 4px;
+}
+.apa-section .case-insights {
+    padding-left: 0 !important;
+}
+.apa-section .case-insights > li + li {
+    margin-top: 20px !important;
+}
+.apa-section .case-insights h3 {
+    text-align: left;                    /* APA level 2: flush left, bold */
+}
+.apa-section .case-sub {
+    margin: 20px 0 6px;                  /* APA level 3: flush left, bold italic */
+    font-weight: 500;
+    font-style: italic;
+    font-size: var(--case-body);
+}
+
+/* figures: one at a time, as wide as the column */
+.case-fig {
+    margin-top: var(--case-gap);
+}
+.case-fig img,
+.case-fig video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+.case-fig video[src*="journal-booklet"] {
+    width: auto;
+    max-height: 70vh;                    /* the tall journal video never fills more than the screen */
+    margin: 0 auto;
+}
+.case-fig figcaption {
+    margin-bottom: 8px;
+    font-size: var(--case-small);
+    line-height: 1.4;
+}
+.case-fig .fig-note {
+    margin-top: 8px;
+    text-indent: 0;
+}
+
+@media (max-width: 800px) {
+    .case-snapshot {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .case-snapshot dt {
+        padding-bottom: 0;
+    }
+    .case-snapshot dd {
+        padding-top: 0;
+    }
 }

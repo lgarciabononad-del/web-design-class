@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- CHECK (for Laura): written from the MILA files. Check the course name, which images are AI-generated, and where mila-frontimage.png came from. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MILA · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero">
+      <div class="hero-stick">
+        <img width="1024" height="1536" class="hero-media mila-hero" src="../materials/projects/speculative/mila-frontimage.png?v=81" alt="The MILA ear device worn on the head">
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">MILA</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">A speculative wearable that tells your health as a story instead of a dashboard, and a question it raises: at what point does a tool that helps you understand yourself begin to define you?</p>
+        <p>MILA is a speculative design project set in the 2030s. In this future, a series of crises called the Cascade has pushed people toward medical self-sovereignty: managing their own health data instead of relying on institutions.</p>
+        <p>MILA is a bio-integrated neural lattice that starts in the ear canal and reads the body’s signals. Instead of charts, it tells you what happened in plain story form: “Three nights ago, while you slept, your immune system identified an intruder…”</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>Designer</dd>
+        <dt>For</dt>
+        <dd>Academic. Speculative design course</dd>
+        <dt>Methods</dt>
+        <dd>Scenario mapping, a research library, iterative prototyping, in-situ photography</dd>
+        <dt>Tools</dt>
+        <dd>3D modelling, AI image generation</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">3D model of an early head-worn version</span></figcaption>
+          <img width="3420" height="2214" src="../materials/projects/speculative/media/screenshot-2026-03-16.png" alt="3D model of an early head-worn version" loading="lazy">
+          <p class="fig-note"><em>Note.</em> Fitting the device to the head in 3D.</p>
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">3D model fitted to a head, wrapping around the ear</span></figcaption>
+          <img width="3420" height="2214" src="../materials/projects/speculative/media/screenshot-2026-03-19.png" alt="3D model fitted to a head, wrapping around the ear" loading="lazy">
+          <p class="fig-note"><em>Note.</em> Fitting the device to the head in 3D.</p>
+        </figure>
+    <section class="apa-section">
+      <h2>The question</h2>
+          <p>One insight from my research shaped the project: modern wearables are great at quantitative data, but they “suck at storytelling.” MILA asks what happens if health data becomes a narrative, and what that costs.</p>
+          <p>The guiding question: at what point does a tool that helps you understand yourself begin to define you?</p>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">Render of the final ear device</span></figcaption>
+          <img width="1536" height="1024" src="../materials/projects/speculative/media/prototype.png" alt="Render of the final ear device" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Methods</h2>
+          <p>Scenario mapping, to build the world before the object. I mapped possible futures, including Antarctica claims, virtual sovereignty and algorithmic governance, and chose the one where personal health data matters most.</p>
+          <p>A research library, to ground the fiction. I collected sources on cybernetics and science fiction, including Octavia Butler and Tesla’s idea of a thought camera.</p>
+          <p>Prototyping in iterations, to test whether the object fits the world.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Iterations</h2>
+          <p>Iteration 1 was a glove. It failed: it was removable, not seamless, and a glove can’t measure neural data.</p>
+          <p>Iteration 2 moved to the head and became symbiotic, close to an implant. That led to the final form, a device that sits in and around the ear.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Frictions it surfaced</h2>
+          <ul>
+            <li>Exclusion: what happens to people who decline to wear it?</li>
+            <li>Insurance: who else gets to read the story your body tells?</li>
+            <li>Data control: who owns the narrative, you or the company?</li>
+            <li>Intimacy: a device that knows you this well changes how you see yourself.</li>
+          </ul>
+    </section>
+    <section class="apa-section">
+      <h2>Reflection</h2>
+          <p>Speculative design let me study trust before the technology exists. The same questions about control and intimacy came back in my BCI study, where an off switch was what made people open to the idea.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Speculative design course project. Some images were made with AI image generation. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">
+          <a href="thesis.html" aria-label="AI labels and trust: case study"><img width="2560" height="1440" src="../materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">
+          <a href="thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="../materials/projects/thomas/thomas-hero.mp4?v=65" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">
+          <a href="uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img width="2560" height="1440" src="../materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">
+          <a href="shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="../materials/projects/shark/shark-hero.mp4?v=65" poster="../materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">
+          <a href="bci.html" aria-label="BCI trust study: case study"><video src="../materials/projects/bci/bci-hero.mp4?v=65" poster="../materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>

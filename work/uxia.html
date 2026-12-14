@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking UXIA against human testing · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero">
+      <div class="hero-stick">
+        <img width="2560" height="1440" class="hero-media" src="../materials/projects/uxia/uxia-hero.jpg?v=81" alt="Promotional image of the UXIA platform">
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">Benchmarking UXIA against human testing</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">I tested an AI usability tool against a human study it had never seen. It caught the big problems but inflated severity, so the team now uses it as an early screen with a human reviewing every finding.</p>
+        <p>The UX team at Xometry was weighing UXIA, a platform that tests prototypes with AI-generated “synthetic users”, as a faster and cheaper alternative to its unmoderated testing tool.</p>
+        <p>Designers would act on its output. So the real question was not whether it works, but how often it is wrong and where it fits next to human research.</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>Designed and ran the benchmark, classified every finding, wrote the team’s guidance</dd>
+        <dt>For</dt>
+        <dd>Xometry. UX research leads and the design team</dd>
+        <dt>Timeline</dt>
+        <dd>July to September 2026</dd>
+        <dt>Methods</dt>
+        <dd>Replicated usability study, claim classification, severity review</dd>
+        <dt>Participants</dt>
+        <dd>Human baseline: 9 partners, 27 findings. UXIA: 40 synthetic partners across 4 tests</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">The 33 UXIA claims: actionable, false alarm, hallucination</span></figcaption>
+          <img width="2800" height="1900" src="../materials/projects/uxia/visuals/uxia-chart-accuracy.png" alt="The 33 UXIA claims: actionable, false alarm, hallucination" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">Overlap between UXIA claims and the 27 human findings</span></figcaption>
+          <img width="2800" height="1900" src="../materials/projects/uxia/visuals/uxia-chart-overlap.png" alt="Overlap between UXIA claims and the 27 human findings" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Research questions</h2>
+          <ol>
+            <li>How often does UXIA report problems that aren’t real?</li>
+            <li>How closely do its findings match those of human participants?</li>
+            <li>Does it find valid problems that humans missed?</li>
+            <li>What kinds of usability problems is it best and worst at detecting?</li>
+          </ol>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">UXIA’s severity ratings next to the human-reviewed severity</span></figcaption>
+          <img width="2800" height="1900" src="../materials/projects/uxia/visuals/uxia-chart-severity.png" alt="UXIA’s severity ratings next to the human-reviewed severity" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 4</span><span class="fig-title">Matched claims by theme, with the gaps</span></figcaption>
+          <img width="2800" height="1900" src="../materials/projects/uxia/visuals/uxia-chart-themes.png" alt="Matched claims by theme, with the gaps" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Methods and participants</h2>
+          <p>Replication, for a ground truth. I rebuilt an earlier usability study of the partner communication tool. That study had nine human participants and 27 findings, which gave me a baseline to score UXIA against instead of judging its output on how convincing it sounded.</p>
+          <p>Trade-off: UXIA works best with very short tasks, which would have meant about ten tests. I grouped tasks into four tests to stay comparable with the human study and to stress-test the tool. It has no A/B testing, so I ran each prototype variant separately.</p>
+          <p>The human baseline was nine partners from the earlier study. On the UXIA side I ran 40 synthetic partners across four tests: two prototype variants, each with a communication mission and a findability mission.</p>
+          <h3 class="case-sub">Synthesis</h3>
+          <p>I sorted all 33 UXIA claims as aligned, partial, novel or hallucination. An LLM drafted the first comparison; I audited every row against the raw session data and revised severity by hand. Watching the session recordings is what exposed the one hallucination.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Insights</h2>
+          <ol class="case-insights">
+            <li>
+              <h3>Most of its output is usable, but not all.</h3>
+              <p>Of 33 claims, 23 were actionable, 9 were false alarms and 1 was a hallucination. Most false alarms came from quirks of the low-fidelity prototype.</p>
+              <p><span class="hand">So what:</span> every UXIA finding needs a human check before anyone acts on it.</p>
+            </li>
+            <li>
+              <h3>It catches the big, repeated problems.</h3>
+              <p>UXIA matched 12 of the 27 human findings, including the two most frequent: confirming a request’s status and owner, and linking messages to a job.</p>
+              <p><span class="hand">So what:</span> it is useful as an early screen for major issues.</p>
+            </li>
+          </ol>
+          <ol class="case-insights" style="counter-reset: insight 2">
+            <li>
+              <h3>Its own discoveries are mostly minor, and it overstates them.</h3>
+              <p>Of 15 claims with no human counterpart, 11 were Low severity after review, 3 Medium and 1 High. UXIA rated 9 of those 15 higher than I did.</p>
+              <p><span class="hand">So what:</span> sort its output by human-revised severity, not its own.</p>
+            </li>
+            <li>
+              <h3>It can’t judge how easy something is to find.</h3>
+              <p>Five of nine human testers missed the inbox icon or were slow to notice it. UXIA’s testers called it easy to spot.</p>
+              <p><span class="hand">So what:</span> findability still needs people.</p>
+            </li>
+            <li>
+              <h3>It reports problems, not strengths.</h3>
+              <p>It found no positive functionality, and it missed every finding that depended on user segment or preference.</p>
+              <p><span class="hand">So what:</span> it can’t replace research on who users are and what they prefer.</p>
+            </li>
+          </ol>
+    </section>
+    <section class="apa-section">
+      <h2>Impact</h2>
+          <ul>
+            <li><span class="hand">Confirmed:</span> The UX team adopted a written rule: use UXIA as an early screen, and have a human review every finding before acting.</li>
+            <li><span class="hand">Confirmed:</span> I wrote the team’s UXIA best-practices guide, the comparison spreadsheet and the readout deck. The guide says to run UXIA between human research checkpoints to catch regressions and confirm fixes.</li>
+            <li><span class="hand">Confirmed:</span> The guide rules UXIA out for A/B comparisons, user segments and final sign-off, and asks the team to track the hallucination rate and log false-alarm patterns in every study.</li>
+            <li><span class="hand">Inferred:</span> Designers spend review time on problems that matter, instead of on inflated severity ratings and prototype glitches.</li>
+          </ul>
+    </section>
+    <section class="apa-section">
+      <h2>Reflection</h2>
+          <p>I would add a short post-test question to each UXIA test. The platform allows one, and it might have surfaced topics, such as preferred contact channel, that the scripted tasks could not.</p>
+          <p>What I learned: an AI tool’s output needs an error rate, not just a summary.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Hero image: promotional image from UXIA. Xometry material used with permission. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">
+          <a href="shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="../materials/projects/shark/shark-hero.mp4?v=65" poster="../materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">
+          <a href="bci.html" aria-label="BCI trust study: case study"><video src="../materials/projects/bci/bci-hero.mp4?v=65" poster="../materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">
+          <a href="mila.html" aria-label="MILA: case study"><img width="1024" height="1536" class="mila-image" src="../materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">
+          <a href="thesis.html" aria-label="AI labels and trust: case study"><img width="2560" height="1440" src="../materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">
+          <a href="thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="../materials/projects/thomas/thomas-hero.mp4?v=65" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>

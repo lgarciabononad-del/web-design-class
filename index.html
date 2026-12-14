@@ -2,100 +2,161 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Makes the page fit the phone's screen width instead of a zoomed-out desktop view -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project 2</title>
-  <!-- Special Elite font from Google Fonts -->
+  <title>Laura Garcia Bononad</title>
+  <!-- FONTS (free look-alikes of Figma's brand fonts, from Google Fonts):
+       - Schibsted Grotesk: all the text (like Figma Sans)
+       - Reenie Beanie: handwritten notes (like Figma Hand) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "?v=61" = version tag: makes the browser load the newest file instead of an old saved copy.
+       When you change style.css or a .js file, raise the number on every link to it. -->
+  <link rel="stylesheet" href="style.css?v=84">
 </head>
-<body>
-  <section class="verse1">
-    <div class="scroll-frame">
-      <img class="scroll-image" src="images/1.png" alt="Looking up between New York skyscrapers">
-    </div>
-  </section>
-  <section class="verse2-4">
-    <div class="paseo-bg"></div>
-    <img class="passport" src="images/2pasaporte.jpg" alt="Old passport page with a photo of a young man">
-    <div class="scroll-frame">
-      <div class="statue-window">
-        <div class="window-paper"></div>
-        <img class="statue" src="images/2statue.png" alt="Pen sketch of the Statue of Liberty">
-        <img class="serpent" src="images/3serpent.png" alt="Sea serpent and winged horse climbing the statue">
+<!-- class="notebook-page": the green notebook page with the pencil cursor (style.css + pencil.js) -->
+<body class="notebook-page">
+
+  <!-- NAV BAR: fixed at the top, always the green of the page.
+       On this page "Work" is just "#work" = scroll down to id="work" below.
+       On other pages it's "index.html#work" = go home, then scroll to Work. -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+
+      <!-- "LAURA": centered in the bar. It loads the home page fresh, which
+           takes you back to the top and restarts the story from the beginning. -->
+      <a class="nav-home" href="index.html">Laura</a>
+
+      <!-- HAMBURGER: only visible on phones (see style.css).
+           aria-expanded tells screen readers if the menu is open or closed. -->
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <!-- the three lines of the hamburger icon -->
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- THE THREE LINKS
+           data-section = which section this link highlights when you're viewing it -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work" data-section="work">Work</a></li>
+        <li><a href="about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- LANDING: the interactive story, told in steps.
+         Each step = one text passage + its own small inline video,
+         all continuing ONE paragraph (inspired by mindynguyen.me).
+         The paragraph below starts EMPTY on purpose: script.js builds the
+         steps inside it and reveals them one at a time.
+         To change the words, colors or videos, edit the STORY list
+         at the top of script.js (not this file). -->
+    <section class="landing">
+      <p class="story" id="story"></p>
+
+
+      <!-- Invisible on screen. Screen readers read each new passage
+           out loud when it appears (script.js fills this in). -->
+      <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+      <!-- Only shows if JavaScript is turned off, so the text is never lost -->
+      <noscript>
+        <p class="story-text-fallback">
+          Laura Garcia Bononad is a researcher working across UX and academia,
+          and a visual designer by creative instinct. Born in Valencia and based in NYC,
+          she explores people’s relationship with technology, from AI aversion and
+          algorithmic bias to brain-computer interfaces and health-tracking applications.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- WORK SECTION: the "Work" link scrolls here. Its own mint screen.
+         id="work" is what href="#work" points to.
+         data-nav-section="work" lets nav.js highlight "Work" while you're here.
+         2 columns, every picture the same size (inspired by katrinaromulo.com),
+         no names under them. The projects are listed in reading order:
+         left to right, row by row (one column on phones).
+         HOVER NOTE (idea from eranamjoshi.com/work, drawn in this site's own style):
+         hovering a picture shows a little note beside the cursor with the
+         project's title, my role and who it was for. The words come from each
+         card's data-title, data-role and data-for (work-notes.js reads them),
+         so to change a note, edit those three attributes.
+         Each project has its own folder: materials/projects/<project>/
+           <project>-frontimage.*  = the picture/video shown here (videos also get a -poster.jpg)
+           visuals/                = the hand-drawn charts for the project page
+           media/                  = the other pictures and videos
+           information/            = the documents used to write the text
+         Only the pictures, no names (the alt text / aria-label still names each project for screen readers).
+         Videos: "autoplay muted loop playsinline" = play silently on repeat, also on iPhones.
+         CREDIT: the LinkedIn picture is an illustration by Jon Han for The New York Times
+         ("The End of Reflection," Teddy Wayne, 2016).
+         CREDIT: the Thomas site recording (Thomas, a Xometry company) and the partner job board prototype belong to Xometry, used with permission.
+         CREDIT: the UXIA picture is a promotional image from UXIA.
+         The MILA picture's source still needs confirming. -->
+    <section class="page-section" id="work" data-nav-section="work">
+      <h2 class="sr-only">Work</h2>   <!-- hidden title: screen readers still hear "Work" -->
+
+      <!-- each picture is a link (<a>) to its case study page in the work/ folder -->
+      <div class="work-grid">
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">   <!-- project 1 -->
+          <a href="work/thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="materials/projects/thomas/thomas-hero.mp4?v=65" poster="materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">   <!-- project 2 -->
+          <a href="work/uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img src="materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">   <!-- project 3 -->
+          <a href="work/shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="materials/projects/shark/shark-hero.mp4?v=65" poster="materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">   <!-- project 4 -->
+          <a href="work/bestovers.html" aria-label="Bestovers: case study"><video src="materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">   <!-- project 5 -->
+          <a href="work/bci.html" aria-label="BCI trust study: case study"><video src="materials/projects/bci/bci-hero.mp4?v=65" poster="materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">   <!-- project 6 -->
+          <a href="work/mila.html" aria-label="MILA: case study"><img class="mila-image" src="materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">   <!-- project 7 -->
+          <a href="work/thesis.html" aria-label="AI labels and trust: case study"><img src="materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">   <!-- project 8 -->
+          <a href="work/journal.html" aria-label="21 Days of Purpose: case study"><video src="materials/projects/journal/journal-hero.mp4?v=65" poster="materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">   <!-- project 9 -->
+          <a href="work/linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img src="materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">   <!-- project 10 -->
+          <a href="work/yoga.html" aria-label="Yoga Essentials: case study"><video src="materials/projects/yoga/yoga-hero.mp4?v=65" poster="materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
       </div>
-    </div>
-  </section>
-  <section class="verse5-6">
-  </section>
-  <section class="verse7-8">
-    <div class="gray-tint"></div>
-    <div class="scroll-frame">
-      <img class="hair" src="images/lines.png" alt="Flowing lines rising like hair or smoke">
-    </div>
-  </section>
-  <section class="verse9-10">
-    <div class="scroll-frame">
-      <div class="boy" role="img" aria-label="Boy sitting on a park bench"></div>
-    </div>
-  </section>
-  <!-- River background: stays fixed once the river fills the screen -->
-  <div class="river-bg"></div>
-  <img class="butterfly" src="images/7fly.png" alt="Butterfly">
-  <section class="verse11">
-    <img class="skyline" src="images/8siluette.png" alt="Black silhouette of a city skyline">
-  </section>
-  <section class="verse12">
-    <div class="scroll-frame">
-      <div class="faces" role="img" aria-label="Drawing of two faces"></div>
-    </div>
-  </section>
-  <!-- =========================================================
-       POEM: "Vuelta de paseo" by Federico García Lorca
-       Each line stays fixed on the screen and fades in and out
-       as you scroll (see the POEM part of script.js).
-       data-section = which section the line belongs to
-       data-start   = how many screens into that section it starts appearing
-       data-end     = how many screens into that section it is gone
-       --x / --y    = where the line sits on the screen
-       ========================================================= -->
-  <div class="poem">
-    <p class="poem-line" data-section="verse1" data-start="1" data-end="2.9"
-       style="--x: 50%; --y: 42%;">Murdered by<br>the sky.</p>
 
-    <p class="poem-line" data-section="verse2-4" data-start="0.35" data-end="0.95"
-       style="--x: 74%; --y: 50%;">Among the forms<br>that move toward<br>the snake</p>
-    <p class="poem-line" data-section="verse2-4" data-start="1.45" data-end="2.0"
-       style="--x: 74%; --y: 50%;">and the forms<br>searching for crystal</p>
+      <!-- CONTACT BAR: the same bottom bar as the about page (Email, LinkedIn).
+           class "work-contact" makes it stick to the bottom of the screen only
+           while you're in the Work section (position: sticky in style.css),
+           so it never covers the story above. -->
+      <footer class="contact-bar work-contact">
+        <h2 class="sr-only">Contact</h2>
+        <ul class="contact-links">
+          <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </footer>
+    </section>
+  </main>
 
-    <p class="poem-line" data-section="verse7-8" data-start="0.3" data-end="1.75"
-       style="--x: 50%; --y: 28%;">I will let my hair grow.</p>
+  <!--CREDIT: AI (Claude) was used to help build this landing page from my own design direction, text and inspiration board. The workings of the code were reviewed and understood, and every part is commented. Please reach out to lgarciabononad@fordham.edu if this use went beyond accepted expectations.-->
 
-    <p class="poem-line" data-section="verse9-10" data-start="1.2" data-end="2.45"
-       style="--x: 20%; --y: 45%;">With the<br>limbless<br>tree that<br>cannot sing</p>
-    <p class="poem-line" data-section="verse9-10" data-start="1.45" data-end="2.45"
-       style="--x: 80%; --y: 45%;">and the boy<br>with the<br>white egg<br>face.</p>
-    <p class="poem-line" data-section="verse9-10" data-start="2.45" data-end="3.05"
-       style="--x: 15%; --y: 45%;">With the<br>broken-<br>headed<br>animals</p>
-    <p class="poem-line" data-section="verse9-10" data-start="2.45" data-end="3.05"
-       style="--x: 85%; --y: 45%;">and the<br>ragged<br>water of<br>dry feet.</p>
-
-    <p class="poem-line light" data-section="verse11" data-start="-0.75" data-end="0.05"
-       style="--x: 50%; --y: 14%;"></p>
-
-    <p class="poem-line light" data-section="verse12" data-start="-0.55" data-end="0.3"
-       style="--x: 50%; --y: 42%;">With all that is tired, deaf-<br>mute, and a butterfly<br>drowned in an inkwell.</p>
-    <p class="poem-line light" data-section="verse12" data-start="0.6" data-end="1.4"
-       style="--x: 76%; --y: 45%;">Stumbling onto my<br>face, different<br>every day.</p>
-    <p class="poem-line light poem-last" data-section="verse12" data-start="1.4" data-end="99"
-       style="--x: 76%; --y: 50%;">Murdered by the<br>sky!</p>
-
-    <!-- Only shows while hovering over the faces (replaces the last line) -->
-    <p class="poem-line light poem-title" data-section="verse12" data-start="1.4" data-end="99"
-       style="--x: 76%; --y: 50%;">“Back From a<br>Walk”<br>By Federico García<br>Lorca &amp; Art by<br>Salvador Dalí</p>
-  </div>
-
-  <script src="script.js" defer></script>
+  <!-- "defer" = wait until the HTML above exists before running the scripts.
+       nav.js = the top bar (on every page). script.js = the typing story (home only). -->
+  <script src="nav.js?v=81" defer></script>
+  <script src="script.js?v=81" defer></script>
+  <!-- pencil.js = write on the page with the pencil cursor -->
+  <script src="pencil.js?v=81" defer></script>
+  <script src="work-notes.js?v=81" defer></script>
 </body>
 </html>

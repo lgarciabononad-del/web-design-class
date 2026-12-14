@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- CHECK (for Laura): written from the p5 essay and the survey export. The essay says 57% strongly worried (of 33); the export gives 30 of 35 agree. This page uses the export. Check the course name and whether to name interviewees. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCI trust study · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero is-video">
+      <div class="hero-stick">
+        <video class="hero-media" src="../materials/projects/bci/bci-hero.mp4?v=81" poster="../materials/projects/bci/bci-hero-poster.jpg?v=81" autoplay muted loop playsinline preload="metadata" aria-label="Animated visual from the BCI study essay"></video>
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">BCI trust study</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">Would people let a brain-computer interface act for them? Acceptance tracked how intimate the task felt, not how complex it was, and one thing made adoption feel possible: a way to turn it off.</p>
+        <p>Brain-computer interfaces (BCIs) are moving from labs to consumer headsets. Most research asks whether they work. I wanted to know when people would trust one to act on their thoughts in everyday life.</p>
+        <p>This was my seminar capstone. I started with interviews, then tested what I heard with a survey.</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>Researcher</dd>
+        <dt>For</dt>
+        <dd>Academic. Seminar capstone, Fordham University, 2026</dd>
+        <dt>Methods</dt>
+        <dd>Scenario-based interviews, follow-up survey, statistical tests</dd>
+        <dt>Participants</dt>
+        <dd>6 interviews, 35 survey respondents</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">Comfort with four BCI tasks: lights, door, map and text message</span></figcaption>
+          <img width="2800" height="1640" src="../materials/projects/bci/visuals/bci-chart-comfort.png" alt="Comfort with four BCI tasks: lights, door, map and text message" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">How many participants would worry about unintended thoughts being picked up</span></figcaption>
+          <img width="2800" height="1520" src="../materials/projects/bci/visuals/bci-chart-worry.png" alt="How many participants would worry about unintended thoughts being picked up" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Research questions</h2>
+          <ol>
+            <li>In which everyday tasks would people accept a BCI acting on their thoughts?</li>
+            <li>Does acceptance depend on whether a task is physical or mental?</li>
+            <li>What would people need before trusting a BCI?</li>
+          </ol>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">Agreement with statements about confirmation, safety and keeping data on the headset</span></figcaption>
+          <img width="2800" height="1640" src="../materials/projects/bci/visuals/bci-chart-trust.png" alt="Agreement with statements about confirmation, safety and keeping data on the headset" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 4</span><span class="fig-title">Building the visual essay in p5.js, with the interview quotes in the code</span></figcaption>
+          <img width="3420" height="1876" src="../materials/projects/bci/media/code.png" alt="Building the visual essay in p5.js, with the interview quotes in the code" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Methods and participants</h2>
+          <p>Interviews first, because the topic is new to most people and their first reactions mattered. I walked six people through four scenarios: a smart home, an email assistant, predictive driving and a silent meeting tool. Concrete scenarios made a futuristic technology easier to react to.</p>
+          <p>Then a survey, to see whether what I heard held for more people. 35 participants rated their comfort with specific BCI tasks and their worries about privacy and control.</p>
+          <p>Six interview participants and 35 survey respondents. Both were small convenience samples, so the results are exploratory.</p>
+          <h3 class="case-sub">Synthesis</h3>
+          <p>I coded first reactions to each scenario and compared what people accepted and rejected. My starting hypothesis was that people would accept BCIs for physical tasks and resist them for mental ones. The interviews broke that hypothesis, so I rebuilt the survey around intimacy instead.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Insights</h2>
+          <ol class="case-insights">
+            <li>
+              <h3>Acceptance tracks intimacy, not complexity.</h3>
+              <p>Most interviewees were more comfortable with a BCI drafting a work email than with one controlling the lights at home. One explained that home life is “very intimate. Very personal.” In the interviews, 77% accepted a BCI for workplace tasks.</p>
+              <p><span class="hand">So what:</span> the physical-versus-mental split was the wrong frame; private versus public is the right one.</p>
+            </li>
+            <li>
+              <h3>Thoughts need a filter.</h3>
+              <p>Participants worried about thoughts leaking out. One said, “Not every thought is meant to be out in public.” In the survey, 30 of 35 agreed they would worry about a BCI picking up thoughts they didn’t mean to share.</p>
+              <p><span class="hand">So what:</span> the product has to separate intended commands from passing thoughts.</p>
+            </li>
+          </ol>
+          <ol class="case-insights" style="counter-reset: insight 2">
+            <li>
+              <h3>Privacy and safety come before efficiency.</h3>
+              <p>85.7% of survey respondents ranked privacy and safety above efficiency. Comfort with professional uses (mean 3.31) was slightly higher than with personal ones (3.06), but the difference was not significant (p = .080), and anxiety about the inner filter held across age groups.</p>
+              <p><span class="hand">So what:</span> trust features are the product, not an add-on.</p>
+            </li>
+            <li>
+              <h3>An off switch made adoption feel possible.</h3>
+              <p>Across interviews, the condition that made people open to a BCI was being able to turn it off.</p>
+              <p><span class="hand">So what:</span> control has to be visible and immediate.</p>
+            </li>
+          </ol>
+    </section>
+    <section class="apa-section">
+      <h2>Impact</h2>
+          <ul>
+            <li><span class="hand">Observed:</span> The study turned a technical question (can it work?) into a design one (when would people let it?), with clear design requirements: a thought filter, local data and an off switch.</li>
+            <li><span class="hand">Not yet known:</span> Whether the findings hold with a larger, more varied sample.</li>
+          </ul>
+    </section>
+    <section class="apa-section">
+      <h2>Reflection</h2>
+          <p>Both samples were small, and the survey was the first time many respondents had thought about BCIs, so their answers measure first impressions. I would run the survey with a larger sample and add a short demo before the questions.</p>
+          <p>What I learned: let the interviews break your hypothesis before you design the survey.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Seminar capstone, Fordham University, 2026. Participants are anonymous. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">
+          <a href="mila.html" aria-label="MILA: case study"><img width="1024" height="1536" class="mila-image" src="../materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">
+          <a href="thesis.html" aria-label="AI labels and trust: case study"><img width="2560" height="1440" src="../materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+        <article class="work-card" data-title="Continuous discovery with Thomas buyers" data-role="researcher" data-for="Xometry">
+          <a href="thomas.html" aria-label="Continuous discovery with Thomas buyers: case study"><video src="../materials/projects/thomas/thomas-hero.mp4?v=65" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Thomas buyer discovery"></video></a>
+        </article>
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">
+          <a href="uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img width="2560" height="1440" src="../materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">
+          <a href="shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="../materials/projects/shark/shark-hero.mp4?v=65" poster="../materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>

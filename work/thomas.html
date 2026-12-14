@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuous discovery with Thomas buyers · Laura Garcia Bononad</title>
+  <!-- same fonts as the rest of the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- "../" = go up one folder, because this page lives in work/ -->
+  <link rel="stylesheet" href="../style.css?v=84">
+</head>
+<!-- class="case-page": the case study layout (see "CASE STUDY PAGES" in style.css) -->
+<body class="case-page">
+
+  <!-- TOP BAR: same as the other pages -->
+  <header class="topbar" id="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../index.html">Laura</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" data-section="work">Work</a></li>
+        <li><a href="../about.html" data-section="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <!-- 1. THE BIG PICTURE at the top. With a video, it grows to fill the
+         screen as you scroll, then shrinks back (see style.css) -->
+    <div class="case-hero is-video">
+      <div class="hero-stick">
+        <video class="hero-media" src="../materials/projects/thomas/thomas-hero.mp4?v=81" poster="../materials/projects/thomas/thomas-hero-poster.jpg?v=81" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Thomas supplier directory"></video>
+      </div>
+    </div>
+
+    <!-- 2. TITLE -->
+    <h1 class="case-title">Continuous discovery with Thomas buyers</h1>
+
+    <!-- 3. INTRO: the hook and the story, then the project at a glance (an APA-style table) -->
+    <div class="case-intro">
+      <div class="case-story">
+        <p class="case-hook">I built a monthly buyer research program for Thomas. Its first readout showed that buyers use Thomas to find suppliers, but almost never to contact them.</p>
+        <p>Thomas is an industrial supplier directory. Suppliers advertise on it to get leads from buyers. Research there had been project-based, so the team learned about shifts in buyer behaviour only after a redesign had started.</p>
+        <p>The team needed a way to hear from buyers every month, before decisions were locked. I set up a standing buyer panel and ran its first rounds of interviews, from the brief to the readout.</p>
+      </div>
+      <dl class="case-snapshot">
+        <dt>Role</dt>
+        <dd>UX research intern. Owned the program end to end: brief, panel criteria, screener, recruitment, interviews and synthesis</dd>
+        <dt>For</dt>
+        <dd>Thomas, a Xometry company. Product, design and research leads</dd>
+        <dt>Timeline</dt>
+        <dd>July to December 2026, ongoing</dd>
+        <dt>Methods</dt>
+        <dd>Screener survey (Rally), moderated interviews with screen share, prototype feedback, analysis in Marvin</dd>
+        <dt>Participants</dt>
+        <dd>568 buyers screened, 14 accepted to the panel, 8 sessions from October to December</dd>
+      </dl>
+    </div>
+
+    <!-- 4. THE RESEARCH STORY: a row of text (two columns), then pictures, and so on -->
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 1</span><span class="fig-title">Panel recruitment: 568 buyers screened, 14 accepted, against a target of 50</span></figcaption>
+          <img width="2800" height="1900" src="../materials/projects/thomas/visuals/thomas-chart-panel.png" alt="Panel recruitment: 568 buyers screened, 14 accepted, against a target of 50" loading="lazy">
+        </figure>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 2</span><span class="fig-title">The buyer journey: search on Thomas, verify on the supplier’s site, contact elsewhere</span></figcaption>
+          <img width="2800" height="1760" src="../materials/projects/thomas/visuals/thomas-chart-journey.png" alt="The buyer journey: search on Thomas, verify on the supplier’s site, contact elsewhere" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Research questions</h2>
+          <ol>
+            <li>Can a defined set of “power buyer” criteria predict who joins the panel and gives useful feedback?</li>
+            <li>Does a monthly cadence surface buyer friction earlier than project-based studies?</li>
+            <li>After buyers find a supplier on Thomas, what do they do next, on or off the site?</li>
+            <li>What would make buyers contact a supplier through Thomas?</li>
+          </ol>
+    </section>
+        <figure class="case-fig">
+          <figcaption><span class="fig-num">Figure 3</span><span class="fig-title">Three buyers, three meanings of a fast reply</span></figcaption>
+          <img width="2800" height="1680" src="../materials/projects/thomas/visuals/thomas-chart-fast.png" alt="Three buyers, three meanings of a fast reply" loading="lazy">
+        </figure>
+    <section class="apa-section">
+      <h2>Methods and participants</h2>
+          <p>A standing panel with monthly interviews. Each session pairs one fixed generative question with one rotating concept test. The fixed question builds trends over time; the rotating test gives product teams fast feedback on what they are building right now.</p>
+          <p>Sessions were moderated with screen share, so I could watch buyers source a part the way they normally would instead of asking them to remember it. Scripts covered the sourcing workflow, RFIs, smart filters and new supplier profiles.</p>
+          <p>Trade-off: a handful of interviews per round is directional, not representative. I accepted that in exchange for speed and depth, and labelled any finding that rested on one buyer as a design hypothesis, not a finding.</p>
+          <p>I defined who counts as a “power buyer”: a registered user with at least three sourcing sessions in 90 days and at least one action beyond the search results page, excluding transportation and logistics companies.</p>
+          <p>A Rally screener and invitation emails went to 568 buyers, with consent, a six-month panel term and paid sessions. Recruiting stalled: by October the panel had 14 buyers against a target of 50, and one of the first two sessions was a no-show. I wrote a snowball plan with four channels, led by referrals from buyers already interviewed, plus backup plans A to E.</p>
+          <h3 class="case-sub">Synthesis</h3>
+          <p>Eight sessions were recorded and analysed in Marvin. I tagged what buyers did and said at each step of their sourcing workflow, then compared the patterns across sessions.</p>
+          <p>I checked interview patterns against site analytics where I could, and kept single-buyer observations apart as hypotheses for the next round.</p>
+    </section>
+    <section class="apa-section">
+      <h2>Insights</h2>
+          <ol class="case-insights">
+            <li>
+              <h3>Thomas works as a directory, not a contact channel.</h3>
+              <p>None of the four buyers contacted a supplier through Thomas. They shortlisted five or six results, checked the supplier’s own website, then phoned or emailed. Site analytics agreed: website click-outs ran at more than ten times the rate of RFI submissions.</p>
+              <p><span class="hand">So what:</span> a better RFI form alone won’t change where contact happens.</p>
+            </li>
+            <li>
+              <h3>Buyers need to know someone will answer.</h3>
+              <p>What mattered most was certainty that an engaged person would see the message and reply, and proof on the profile that the supplier fits. One buyer called a form-only contact option “nearly disqualifying.”</p>
+              <p><span class="hand">So what:</span> trust signals beat form tweaks.</p>
+            </li>
+          </ol>
+          <ol class="case-insights" style="counter-reset: insight 2">
+            <li>
+              <h3>“Fast” means three different things.</h3>
+              <p>One buyer moves on after two or three days. Another will wait a month if someone acknowledges him. A third got a reply three weeks too late to use.</p>
+              <p><span class="hand">So what:</span> an acknowledgement can buy patience that speed alone can’t.</p>
+            </li>
+            <li>
+              <h3>AI is welcome with control and sources.</h3>
+              <p>Buyers were open to AI help when they could see where an answer came from and switch it off.</p>
+              <p><span class="hand">So what:</span> AI sourcing features need visible sources and an off switch.</p>
+            </li>
+          </ol>
+    </section>
+    <section class="apa-section">
+      <h2>Impact</h2>
+          <ul>
+            <li><span class="hand">Confirmed:</span> I gave the team eleven recommendations, each with its evidence and a caution. The top ones: put a verified phone number, a named contact and a direct email at the top of supplier profiles; add sent and viewed status to messages; and pilot an opt-in “monitored inbox” signal for suppliers.</li>
+            <li><span class="hand">Confirmed:</span> I advised against shortening RFI forms on this evidence, since no buyer raised form length, and flagged it for a direct test.</li>
+            <li><span class="hand">Observed:</span> Product and UX colleagues watched sessions, and a product partner offered to rebuild prototypes in response to what buyers said. Product now has a recurring channel to buyers and a panel to recruit from.</li>
+            <li><span class="hand">Proposed:</span> A one-question intercept survey to size how buyers contact suppliers across all traffic.</li>
+            <li><span class="hand">Not yet known:</span> Whether the recommendations shipped. Metrics to watch: the share of contacts made through Thomas, RFI rate against click-outs, and supplier response time.</li>
+          </ul>
+    </section>
+    <section class="apa-section">
+      <h2>Reflection</h2>
+          <p>I would start referral recruiting in the first month, not after the panel stalled, and keep the same stimulus and script for every interview in a round so findings compare cleanly.</p>
+          <p>What I learned: most visitors browse anonymously, so an email screener reaches only a small slice of buyers. Recruitment is part of research design, not a step before it.</p>
+    </section>
+    <!-- CREDIT (not shown on the page): Thomas and Xometry material used with permission. Participants are referred to by number only. -->
+
+    <!-- 5. MORE WORK: the Work grid continues, starting with the next project
+         (same pictures, hover notes and links as the home page) -->
+    <section class="case-more" aria-labelledby="more-work">
+      <h2 class="case-more-title" id="more-work">More work</h2>
+      <div class="work-grid">
+        <article class="work-card" data-title="Benchmarking UXIA against human testing" data-role="researcher" data-for="Xometry">
+          <a href="uxia.html" aria-label="Benchmarking UXIA against human testing: case study"><img width="2560" height="1440" src="../materials/projects/uxia/uxia-hero.jpg?v=65" alt="UXIA benchmark" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Shark Tank: faster job acceptance" data-role="researcher" data-for="Xometry">
+          <a href="shark-tank.html" aria-label="Shark Tank: faster job acceptance: case study"><video src="../materials/projects/shark/shark-hero.mp4?v=65" poster="../materials/projects/shark/shark-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Shark Tank"></video></a>
+        </article>
+        <article class="work-card" data-title="Bestovers" data-role="researcher + designer" data-for="academic">
+          <a href="bestovers.html" aria-label="Bestovers: case study"><video src="../materials/projects/bestovers/bestovers-hero.mp4?v=65" poster="../materials/projects/bestovers/bestovers-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Bestovers"></video></a>
+        </article>
+        <article class="work-card" data-title="BCI trust study" data-role="researcher" data-for="academic">
+          <a href="bci.html" aria-label="BCI trust study: case study"><video src="../materials/projects/bci/bci-hero.mp4?v=65" poster="../materials/projects/bci/bci-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="BCI trust study"></video></a>
+        </article>
+        <article class="work-card" data-title="MILA" data-role="designer" data-for="academic">
+          <a href="mila.html" aria-label="MILA: case study"><img width="1024" height="1536" class="mila-image" src="../materials/projects/speculative/mila-frontimage.png" alt="MILA" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="AI labels and trust" data-role="researcher" data-for="academic">
+          <a href="thesis.html" aria-label="AI labels and trust: case study"><img width="2560" height="1440" src="../materials/projects/thesis/thesis-hero.jpg" alt="AI labels and trust" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="21 Days of Purpose" data-role="researcher + designer" data-for="academic">
+          <a href="journal.html" aria-label="21 Days of Purpose: case study"><video src="../materials/projects/journal/journal-hero.mp4?v=65" poster="../materials/projects/journal/journal-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="21 Days of Purpose"></video></a>
+        </article>
+        <article class="work-card" data-title="LinkedIn and employment anxiety" data-role="researcher" data-for="academic">
+          <a href="linkedin.html" aria-label="LinkedIn and employment anxiety: case study"><img width="736" height="449" src="../materials/projects/linkedin/linkedin-frontimage.jpg" alt="LinkedIn and employment anxiety (illustration: Jon Han for The New York Times)" loading="lazy"></a>
+        </article>
+        <article class="work-card" data-title="Yoga Essentials" data-role="designer" data-for="academic">
+          <a href="yoga.html" aria-label="Yoga Essentials: case study"><video src="../materials/projects/yoga/yoga-hero.mp4?v=65" poster="../materials/projects/yoga/yoga-hero-poster.jpg?v=65" autoplay muted loop playsinline preload="metadata" aria-label="Yoga Essentials"></video></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT BAR: same as the Work section -->
+  <footer class="contact-bar">
+    <h2 class="sr-only">Contact</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lgarciabononad@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/laura-garcia-bononad-419a78243/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script src="../nav.js?v=81"></script>
+  <script src="../work-notes.js?v=81"></script>   <!-- the hover notes on the pictures -->
+</body>
+</html>
